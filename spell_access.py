@@ -231,11 +231,19 @@ def expanded_spells(character, class_manager=None, feat_manager=None, lineage_ma
         feat = feat_manager.get_feat(feat_name) if feat_manager else None
         if feat is not None and expanding_text(feat.description):
             found |= _names_in(feat.description)
-    lineage = lineage_manager.get_lineage(getattr(character, "lineage", "") or "") if lineage_manager else None
+    lineage = _character_lineage(lineage_manager, getattr(character, "lineage", "") or "")
     for trait in getattr(lineage, "traits", []) or []:
         if expanding_text(trait.description):
             found |= _names_in(trait.description)
     return found
+
+
+def _character_lineage(lineage_manager, name: str):
+    """The character's lineage with a subrace joined to its parent (subraces.py)."""
+    if not lineage_manager or not name:
+        return None
+    resolve = getattr(lineage_manager, "resolve", None) or lineage_manager.get_lineage
+    return resolve(name)
 
 
 def learn_rules(character, class_manager=None, feat_manager=None, lineage_manager=None) -> LearnRules:

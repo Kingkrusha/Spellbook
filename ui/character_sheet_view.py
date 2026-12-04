@@ -1473,8 +1473,12 @@ class CharacterSheetView(ctk.CTkFrame):
         from lineage import get_lineage_manager
         lineage_manager = get_lineage_manager()
         legacy_filter = get_settings_manager().settings.legacy_content_filter
-        lineage_names = ["(None)"] + lineage_manager.get_filtered_lineage_names(legacy_filter)
-        current_lineage = character.lineage if character.lineage else "(None)"
+        # A subrace is picked in a second drop-down; character.lineage keeps the most specific choice
+        base, subrace = lineage_manager.split_choice(character.lineage)
+        lineage_names = ["(None)"] + lineage_manager.get_top_level_names(legacy_filter)
+        if base and base not in lineage_names:
+            lineage_names.append(base)            # hidden by the Legacy setting, but it is this character's
+        current_lineage = base if base else "(None)"
         
         self.lineage_var = ctk.StringVar(value=current_lineage)
         self.lineage_combo = ScrollableComboBox(
@@ -1484,6 +1488,20 @@ class CharacterSheetView(ctk.CTkFrame):
             command=self._on_lineage_change
         )
         self.lineage_combo.pack()
+
+        # Subrace drop-down: only shown when the chosen lineage has subraces
+        self.subrace_frame = ctk.CTkFrame(row1, fg_color="transparent")
+        ctk.CTkLabel(self.subrace_frame, text="Subrace", font=ui_font("small", 9)).pack(anchor="w")
+        self.subrace_var = ctk.StringVar(value=subrace or "(None)")
+        self.subrace_combo = ScrollableComboBox(
+            self.subrace_frame, width=150, height=24,
+            values=["(None)"],
+            variable=self.subrace_var,
+            command=self._on_subrace_change
+        )
+        self.subrace_combo.pack()
+        self._lineage_frame = lineage_frame
+        self._update_subrace_choices(base, subrace)
         
         # Row 2: Background, Alignment, Experience
         row2 = ctk.CTkFrame(info_frame, fg_color="transparent")
@@ -1701,14 +1719,41 @@ class CharacterSheetView(ctk.CTkFrame):
             # Subclass features, Unarmored Defense, AC... (not the whole sheet)
             self._refresh_class_dependent()
     
+    def _update_subrace_choices(self, lineage_name: str, subrace: str = ""):
+        """Show the Subrace drop-down with the lineage's subraces, or hide it when it has none."""
+        from lineage import get_lineage_manager
+        legacy_filter = get_settings_manager().settings.legacy_content_filter
+        names = [l.name for l in get_lineage_manager().subraces_of(lineage_name, legacy_filter)] if lineage_name else []
+        if subrace and subrace not in names:
+            names.append(subrace)                 # hidden by the Legacy setting, but it is this character's
+        self.subrace_var.set(subrace or "(None)")
+        if names:
+            self.subrace_combo.configure(values=["(None)"] + names)
+            if not self.subrace_frame.winfo_manager():
+                self.subrace_frame.pack(side="left", padx=8, after=self._lineage_frame)
+        else:
+            self.subrace_frame.pack_forget()
+
     def _on_lineage_change(self, value: str):
-        """Handle lineage selection change."""
+        """Handle lineage selection change (a new lineage starts with no subrace)."""
+        lineage_name = value if value != "(None)" else ""
+        self._update_subrace_choices(lineage_name)
+        self._apply_lineage_choice(lineage_name)
+
+    def _on_subrace_change(self, value: str):
+        """Handle subrace selection change: the character's lineage becomes the subrace."""
+        base = self.lineage_var.get()
+        base = base if base != "(None)" else ""
+        self._apply_lineage_choice(value if value and value != "(None)" else base)
+
+    def _apply_lineage_choice(self, lineage_name: str):
+        """Set the character's lineage (a lineage or one of its subraces) and update what depends on it."""
         character = self._require_character()
         sheet = self._require_sheet()
         if not character or not sheet:
             return
-        
-        lineage_name = value if value != "(None)" else ""
+        if (character.lineage or "") == lineage_name:
+            return
         character.lineage = lineage_name
         self._refresh_granted_spells(character)           # a species can give spells (Fairy Magic, a Tiefling's legacy)
 
@@ -1718,7 +1763,7 @@ class CharacterSheetView(ctk.CTkFrame):
         # overwritten by the next _recalculate_speed() call anyway.
         if lineage_name:
             from lineage import get_lineage_manager
-            lineage = get_lineage_manager().get_lineage(lineage_name)
+            lineage = get_lineage_manager().resolve(lineage_name)
             if lineage and lineage.speed:
                 sheet.base_speed = lineage.speed
                 self._recalculate_speed()
@@ -2311,7 +2356,7 @@ class CharacterSheetView(ctk.CTkFrame):
         return Lookups(class_def=lambda n: get_class_manager().get_class(n),
                        magic_item=lambda n: get_magic_item_manager().get_item(n),
                        feat=lambda n: get_feat_manager().get_feat(n),
-                       lineage=lambda n: get_lineage_manager().get_lineage(n))
+                       lineage=lambda n: get_lineage_manager().resolve(n))
 
     def _auto_stats(self) -> dict:
         """AC, hit point maximum and initiative as the rules give them (see sheet_stats.py)."""
@@ -2431,7 +2476,7 @@ class CharacterSheetView(ctk.CTkFrame):
         if not self.current_character or not self.current_character.lineage:
             return False
         from lineage import get_lineage_manager
-        lineage = get_lineage_manager().get_lineage(self.current_character.lineage)
+        lineage = get_lineage_manager().resolve(self.current_character.lineage)
         if not lineage:
             return False
         return any(t.name.strip().lower() == "powerful build" for t in lineage.traits)
@@ -3881,7 +3926,7 @@ class CharacterSheetView(ctk.CTkFrame):
         
         from lineage import get_lineage_manager
         lineage_manager = get_lineage_manager()
-        lineage = lineage_manager.get_lineage(self.current_character.lineage)
+        lineage = lineage_manager.resolve(self.current_character.lineage)
         
         if lineage:
             return lineage.traits

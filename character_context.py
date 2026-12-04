@@ -33,6 +33,22 @@ def base_name(name: str) -> Tuple[str, bool]:
     return _LEGACY.sub("", text).strip(), legacy
 
 
+def _parent_lineage(name: str) -> str:
+    """For a subrace that adds to its lineage's traits, the lineage's name (so its rules apply too)."""
+    if not name:
+        return ""
+    try:
+        from lineage import get_lineage_manager
+        manager = get_lineage_manager()
+        lineage = manager.family().find(name)
+        if lineage is None or not lineage.parent or lineage.replaces_parent_traits:
+            return ""
+        parent = manager.parent_of(lineage)
+        return parent.name if parent is not None else ""
+    except Exception:
+        return ""
+
+
 class Ctx:
     """A character as the rules see it."""
 
@@ -64,7 +80,8 @@ class Ctx:
             name, legacy = base_name(f)
             key = name.lower()
             self.feats[key] = self.feats.get(key, False) or legacy
-        self.lineage = " ".join(x for x in (getattr(character, "lineage", ""), getattr(sheet, "race", "")) if x).lower()
+        self.lineage = " ".join(x for x in (getattr(character, "lineage", ""), getattr(sheet, "race", ""),
+                                            _parent_lineage(getattr(character, "lineage", ""))) if x).lower()
         self.items: List[ItemInfo] = list(items or [])
         self.disabled_items = set(disabled_items or ())
 

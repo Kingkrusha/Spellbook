@@ -1026,7 +1026,7 @@ class MainWindow(ctk.CTkFrame):
                           class_def=lambda n: get_class_manager().get_class(n),
                           magic_item=lambda n: get_magic_item_manager().get_item(n),
                           feat=lambda n: get_feat_manager().get_feat(n),
-                          lineage=lambda n: get_lineage_manager().get_lineage(n))
+                          lineage=lambda n: get_lineage_manager().resolve(n))
         return load_character, lookups
 
     def _build_dice_analyzer(self, tab_id: str):

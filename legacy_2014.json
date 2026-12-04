@@ -12467,7 +12467,9 @@
       "source": "Explorer's Guide to Wildemount",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dragonborn",
+      "replaces_parent_traits": true
     },
     {
       "name": "Ravenite Dragonborn",
@@ -12524,7 +12526,9 @@
       "source": "Explorer's Guide to Wildemount",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dragonborn",
+      "replaces_parent_traits": true
     },
     {
       "name": "Chromatic Dragonborn",
@@ -12573,7 +12577,9 @@
       "source": "Fizban's Treasury of Dragons",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dragonborn",
+      "replaces_parent_traits": true
     },
     {
       "name": "Metallic Dragonborn",
@@ -12622,7 +12628,9 @@
       "source": "Fizban's Treasury of Dragons",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dragonborn",
+      "replaces_parent_traits": true
     },
     {
       "name": "Gem Dragonborn",
@@ -12675,7 +12683,9 @@
       "source": "Fizban's Treasury of Dragons",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dragonborn",
+      "replaces_parent_traits": true
     },
     {
       "name": "Hill Dwarf",
@@ -12736,7 +12746,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dwarf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Mountain Dwarf",
@@ -12797,7 +12809,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dwarf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Dwarf (Mark of Warding)",
@@ -12866,7 +12880,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dwarf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Dwarf (Legacy)",
@@ -12988,7 +13004,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "High Elf",
@@ -13053,7 +13071,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Wood Elf",
@@ -13118,7 +13138,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Pallid Elf",
@@ -13179,7 +13201,9 @@
       "source": "Explorer's Guide to Wildemount",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Elf (Mark of Shadow)",
@@ -13244,7 +13268,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Astral Elf",
@@ -13301,7 +13327,9 @@
       "source": "Spelljammer: Adventures in Space",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Bishtahar/Tirahar Elf",
@@ -13366,7 +13394,9 @@
       "source": "Plane Shift - Kaladesh",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Vahadar Elf",
@@ -13431,7 +13461,9 @@
       "source": "Plane Shift - Kaladesh",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tajuru Elf",
@@ -13488,7 +13520,9 @@
       "source": "Plane Shift - Zendikar",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Juraga Elf",
@@ -13553,7 +13587,9 @@
       "source": "Plane Shift - Zendikar",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Mul Daya Elf",
@@ -13622,7 +13658,9 @@
       "source": "Plane Shift - Zendikar",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Forest Gnome",
@@ -13675,7 +13713,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Gnome",
+      "replaces_parent_traits": true
     },
     {
       "name": "Rock Gnome",
@@ -13728,7 +13768,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Gnome",
+      "replaces_parent_traits": true
     },
     {
       "name": "Gnome (Mark of Scribing)",
@@ -13785,7 +13827,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Gnome",
+      "replaces_parent_traits": true
     },
     {
       "name": "Half-Elf",
@@ -13895,7 +13939,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Half-Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Half-Elf (Mark of Storm)",
@@ -13960,7 +14006,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Half-Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Half-Orc",
@@ -14086,7 +14134,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Half-Orc",
+      "replaces_parent_traits": true
     },
     {
       "name": "Lightfoot Halfling",
@@ -14139,7 +14189,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Stout Halfling",
@@ -14192,7 +14244,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Ghostwise Halfling",
@@ -14245,7 +14299,9 @@
       "source": "Sword Coast Adventurer's Guide",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Lotusden Halfling",
@@ -14302,7 +14358,9 @@
       "source": "Explorer's Guide to Wildemount",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Halfling (Mark of Hospitality)",
@@ -14363,7 +14421,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Halfling (Mark of Healing)",
@@ -14424,7 +14484,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Halfling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Legacy)",
@@ -14506,7 +14568,9 @@
       "source": "Player's Handbook (2014)",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Mark of Finding)",
@@ -14563,7 +14627,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Mark of Handling)",
@@ -14616,7 +14682,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Mark of Making)",
@@ -14669,7 +14737,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Mark of Passage)",
@@ -14722,7 +14792,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Human (Mark of Sentinel)",
@@ -14775,7 +14847,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Keldon Human",
@@ -14824,7 +14898,9 @@
       "source": "Plane Shift - Dominaria",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Kessig Human",
@@ -14881,7 +14957,9 @@
       "source": "Plane Shift - Innistrad",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Nephalia Human",
@@ -14926,7 +15004,9 @@
       "source": "Plane Shift - Innistrad",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Stensia Human",
@@ -14975,7 +15055,9 @@
       "source": "Plane Shift - Innistrad",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Human",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Legacy)",
@@ -15073,7 +15155,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Dispater)",
@@ -15122,7 +15206,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Fierna)",
@@ -15171,7 +15257,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Glasya)",
@@ -15220,7 +15308,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Levistus)",
@@ -15269,7 +15359,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Mammon)",
@@ -15318,7 +15410,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Mephistopheles)",
@@ -15367,7 +15461,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tiefling (Bloodline of Zariel)",
@@ -15416,7 +15512,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Variant Tiefling",
@@ -15481,7 +15579,9 @@
       "source": "Sword Coast Adventurer's Guide",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Tiefling",
+      "replaces_parent_traits": true
     },
     {
       "name": "Custom Lineage",
@@ -15726,7 +15826,9 @@
       "source": "Volo's Guide to Monsters",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Aasimar",
+      "replaces_parent_traits": true
     },
     {
       "name": "Scourge Aasimar",
@@ -15787,7 +15889,9 @@
       "source": "Volo's Guide to Monsters",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Aasimar",
+      "replaces_parent_traits": true
     },
     {
       "name": "Fallen Aasimar",
@@ -15848,7 +15952,9 @@
       "source": "Volo's Guide to Monsters",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Aasimar",
+      "replaces_parent_traits": true
     },
     {
       "name": "Changeling (Legacy: MPMM)",
@@ -15983,7 +16089,9 @@
       "source": "Mordenkainen Presents: Monsters of the Multiverse",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Gnome",
+      "replaces_parent_traits": true
     },
     {
       "name": "Deep Gnome (Legacy: EEPC)",
@@ -16028,7 +16136,9 @@
       "source": "Elemental Evil Player's Companion",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Gnome",
+      "replaces_parent_traits": true
     },
     {
       "name": "Duergar (Legacy: MPMM)",
@@ -16077,7 +16187,9 @@
       "source": "Mordenkainen Presents: Monsters of the Multiverse",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dwarf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Duergar (Legacy: SCAG)",
@@ -16142,7 +16254,9 @@
       "source": "Sword Coast Adventurer's Guide",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Dwarf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Eladrin (Legacy: MPMM)",
@@ -16195,7 +16309,9 @@
       "source": "Mordenkainen Presents: Monsters of the Multiverse",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Eladrin (Legacy: MToF)",
@@ -16264,7 +16380,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Fairy (Legacy: MPMM)",
@@ -17579,7 +17697,9 @@
       "source": "Mordenkainen Presents: Monsters of the Multiverse",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Sea Elf (Legacy: MToF)",
@@ -17640,7 +17760,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Shadar-Kai (Legacy: MPMM)",
@@ -17697,7 +17819,9 @@
       "source": "Mordenkainen Presents: Monsters of the Multiverse",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Shadar-Kai (Legacy: MToF)",
@@ -17754,7 +17878,9 @@
       "source": "Mordenkainen's Tome of Foes",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Elf",
+      "replaces_parent_traits": true
     },
     {
       "name": "Tabaxi (Legacy: MPMM)",
@@ -19556,7 +19682,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Shifter",
+      "replaces_parent_traits": true
     },
     {
       "name": "Longtooth Shifter",
@@ -19633,7 +19761,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Shifter",
+      "replaces_parent_traits": true
     },
     {
       "name": "Swiftstride Shifter",
@@ -19710,7 +19840,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Shifter",
+      "replaces_parent_traits": true
     },
     {
       "name": "Wildhunt Shifter",
@@ -19791,7 +19923,9 @@
       "source": "Eberron - Rising from the Last War",
       "is_official": true,
       "is_custom": false,
-      "is_legacy": true
+      "is_legacy": true,
+      "parent": "Shifter",
+      "replaces_parent_traits": true
     },
     {
       "name": "Yuan-Ti (Legacy: MPMM)",
