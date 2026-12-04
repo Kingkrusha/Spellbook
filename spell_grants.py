@@ -154,11 +154,21 @@ def _lineage_report(character, report: Report, lineage_manager, lookup):
     name = (getattr(character, "lineage", "") or "").strip()
     if not name:
         return
-    lineage = lineage_manager.get_lineage(name) if lineage_manager is not None else None
+    resolve = getattr(lineage_manager, "resolve", None) or getattr(lineage_manager, "get_lineage", None)
+    lineage = resolve(name) if resolve is not None else None
     legacy = bool(getattr(lineage, "is_legacy", False))
     source = f"Species: {name}"
     level = _total_level(character)
-    table = {k.lower(): v for k, v in data.LINEAGE_GRANTS.items()}.get(name.lower())
+    tables = {k.lower(): v for k, v in data.LINEAGE_GRANTS.items()}
+    table = tables.get(name.lower())
+    label_name = name
+    if table is None and lineage is not None and getattr(lineage, "parent", "") \
+            and not getattr(lineage, "replaces_parent_traits", False):
+        # a subrace that adds to its lineage's traits also gets the spells the lineage gives
+        parent = lineage_manager.parent_of(lineage) if hasattr(lineage_manager, "parent_of") else None
+        if parent is not None:
+            table = tables.get(parent.name.lower())
+            label_name = parent.name
 
     fixed, options, picks = [], {}, []
     if table is not None:
@@ -182,7 +192,7 @@ def _lineage_report(character, report: Report, lineage_manager, lookup):
             _add_fixed(report, lookup, spell, source, at, legacy)
     if options:
         key = f"lineage:{name}"
-        label = data.OPTION_LABEL.get(name, "Species option")
+        label = data.OPTION_LABEL.get(label_name, "Species option")
         selected = (getattr(character, "grant_options", {}) or {}).get(key, "")
         if selected not in options:
             selected = ""

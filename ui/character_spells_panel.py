@@ -73,7 +73,7 @@ def default_spell_stats(character: CharacterSpellList, spell_manager) -> list:
                       class_def=lambda n: get_class_manager().get_class(n),
                       magic_item=lambda n: get_magic_item_manager().get_item(n),
                       feat=lambda n: get_feat_manager().get_feat(n),
-                      lineage=lambda n: get_lineage_manager().get_lineage(n))
+                      lineage=lambda n: get_lineage_manager().resolve(n))
     granted = bool(character.known_spells or character.subclass_spells)
     return spell_numbers(character, sheet, lookups, extra_casters=granted)
 

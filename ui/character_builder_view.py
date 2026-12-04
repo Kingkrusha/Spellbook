@@ -508,11 +508,16 @@ class CharacterBuilderView(ctk.CTkFrame):
                     "sometimes a spell or two.")
         extra = ctk.CTkFrame(parent, fg_color="transparent")
 
+        # A subrace is picked under the list; the draft keeps the most specific choice (as a character does)
+        base, _subrace = self.src.split_lineage(self.draft.lineage)
+        self._species_base = base
+
         def pick(name):
+            self._species_base = name
             self.draft.lineage = name
             cb.tidy_grants(self.draft)
             self._species_extras(extra)
-        self._chooser(parent, [x.name for x in self.src.lineages()], self.draft.lineage, pick,
+        self._chooser(parent, [x.name for x in self.src.lineages()], base, pick,
                       self._describe_lineage)
         extra.pack(fill="x", padx=18, pady=(0, 12))
         self._species_extras(extra)
@@ -520,6 +525,19 @@ class CharacterBuilderView(ctk.CTkFrame):
     def _species_extras(self, frame):
         for child in frame.winfo_children():
             child.destroy()
+        base = getattr(self, "_species_base", "") or ""
+        subraces = self.src.subraces(base) if base else []
+        if subraces:
+            line = ctk.CTkFrame(frame, fg_color="transparent")
+            line.pack(fill="x", pady=(0, 4))
+            ctk.CTkLabel(line, text="Subrace:", font=ui_font("body", bold=True)).pack(side="left", padx=(0, 8))
+            current = self.draft.lineage if self.draft.lineage in subraces else NONE
+
+            def chose_subrace(value):
+                self.draft.lineage = base if value == NONE else value
+                cb.tidy_grants(self.draft)
+                self._species_extras(frame)
+            self._combo(line, [NONE] + subraces, current, chose_subrace, width=220).pack(side="left")
         for group in cb.species_options(self.draft):
             line = ctk.CTkFrame(frame, fg_color="transparent")
             line.pack(fill="x")

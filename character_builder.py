@@ -88,7 +88,17 @@ class Sources:
                       key=lambda c: c.name.lower())
 
     def lineages(self) -> list:
-        return sorted(self._filtered(self.lineage_manager.lineages), key=lambda x: x.name.lower())
+        """The lineages to choose from; subraces are picked separately (subraces())."""
+        family = self.lineage_manager.family()
+        return sorted(self._filtered(family.top_level()), key=lambda x: x.name.lower())
+
+    def subraces(self, lineage_name: str) -> List[str]:
+        """Names of the subraces of a lineage the Legacy setting allows."""
+        return [l.name for l in self.lineage_manager.subraces_of(lineage_name, self.legacy_filter)]
+
+    def split_lineage(self, name: str):
+        """(lineage, subrace) for a draft's lineage choice."""
+        return self.lineage_manager.split_choice(name) if name else ("", "")
 
     def backgrounds(self) -> list:
         return sorted(self._filtered(self.background_manager.backgrounds), key=lambda x: x.name.lower())
@@ -97,7 +107,7 @@ class Sources:
         return self.class_manager.get_class(name) if name else None
 
     def lineage(self, name: str):
-        return self.lineage_manager.get_lineage(name) if name else None
+        return self.lineage_manager.resolve(name) if name else None
 
     def background(self, name: str):
         return self.background_manager.get_background(name) if name else None

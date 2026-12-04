@@ -161,6 +161,8 @@ LINEAGES = Collection('lineages', (
     flag('is_official', True),
     flag('is_custom'),
     flag('is_legacy'),
+    text('parent'),                       # a subrace: the lineage it belongs to (subraces.py)
+    flag('replaces_parent_traits'),
 ))
 
 

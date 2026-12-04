@@ -153,7 +153,7 @@ def test_the_context_menu_has_the_pages_actions(page):
     labels = {
         "equipment": ["Add to Character"], "magic_item": ["Add to Character"],
         "feat": ["Add to Character", "View and Compare"],
-        "lineage": ["Set as Character Lineage", "Compare"],
+        "lineage": ["Set as Character Lineage", "Add Subrace...", "Compare"],
         "background": ["Set as Character Background", "Compare"],
     }[page.KEY]
     menu = page.context_menu

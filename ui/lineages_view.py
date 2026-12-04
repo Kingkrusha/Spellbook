@@ -22,6 +22,8 @@ from ui.bulk_actions import BulkActionsMixin
 from ui.collection_page import CollectionPageMixin
 from ui.review_banner import add_review_banner, outline_fields
 from ui.extra_fields import show_extra_fields
+from ui.scrollable_combobox import ScrollableComboBox
+from ui.platform_compat import bind_right_click
 
 
 def _list_name(name: str) -> str:
@@ -59,6 +61,11 @@ class LineageDetailPanel(VersionedDetailBase):
     IMAGE_KIND = "lineages"
 
     CURRENT_ATTR = "_current_lineage"
+    # Set by the page (left unset in the compare panel): callbacks for the Subraces section
+    on_add_subrace = None       # (lineage) "+ Add Subrace"
+    on_edit_subrace = None      # (subrace) its Edit button
+    on_delete_subrace = None    # (subrace) its Delete button
+    on_subrace_menu = None      # (subrace, x_root, y_root) right-click on its card
     
     def _create_widgets(self):
         """Create the detail view widgets."""
@@ -66,6 +73,11 @@ class LineageDetailPanel(VersionedDetailBase):
 
         # Source info (a drop-down when there are several versions)
         self._add_version_bar()
+
+        # "A subrace of Dwarf" (only for a subrace shown on its own, e.g. in the compare panel)
+        self.family_label = ctk.CTkLabel(
+            self.scroll_frame, text="", font=ui_font("body"),
+            text_color=self.theme.get_text_secondary(), anchor="w", justify="left", wraplength=560)
         
         # Stats frame (creature type, size, speed)
         self.stats_frame = ctk.CTkFrame(
@@ -118,27 +130,196 @@ class LineageDetailPanel(VersionedDetailBase):
         # Container for trait widgets
         self.traits_container = ctk.CTkFrame(self.scroll_frame, fg_color="transparent")
         self._trait_widgets = []
+
+        # Subraces: a section of cards under the traits, like a class's subclasses
+        self.subraces_header = ctk.CTkFrame(self.scroll_frame, fg_color="transparent")
+        ctk.CTkLabel(self.subraces_header, text="Subraces",
+                     font=ui_font("subheading", bold=True)).pack(side="left")
+        self.add_subrace_btn = ctk.CTkButton(
+            self.subraces_header, text="+ Add Subrace", height=28, width=120,
+            fg_color=self.theme.get_current_color('button_success'),
+            hover_color=self.theme.get_current_color('button_success_hover'),
+            text_color=self.theme.get_current_color('text_primary'),
+            command=lambda: self.on_add_subrace and self._current_lineage
+            and self.on_add_subrace(self._current_lineage))
+        self.subraces_hint = ctk.CTkLabel(
+            self.scroll_frame, text="", font=ui_font("small"), text_color=self.theme.get_text_secondary(),
+            anchor="w", justify="left", wraplength=560)
+        self.subraces_container = ctk.CTkFrame(self.scroll_frame, fg_color="transparent")
+        self._subrace_cards = {}          # subrace name (lower case) -> (card, toggle, state)
     
     def _update_colors(self):
         """Update colors after theme change."""
         self.stats_frame.configure(fg_color=self.theme.get_current_color('bg_secondary'))
-    
+        self.family_label.configure(text_color=self.theme.get_text_secondary())
+
+    def _show_family(self, lineage: Optional[Lineage]):
+        """For a subrace shown on its own: which lineage it belongs to."""
+        parent = get_lineage_manager().parent_of(lineage) if lineage is not None else None
+        if parent is not None:
+            plain = display_name(parent.name)
+            text = (f"A subrace of {plain}." if lineage.replaces_parent_traits
+                    else f"A subrace of {plain}. Characters also get the {plain} traits.")
+            self.family_label.configure(text=text)
+            if not self.family_label.winfo_manager():
+                self.family_label.pack(anchor="w", fill="x", pady=(0, 10), after=self.source_label)
+        else:
+            self.family_label.pack_forget()
+
+    # ---- the Subraces section
+
+    def _show_subraces(self, lineage: Optional[Lineage]):
+        """The lineage's subraces as cards (closed until clicked), with "+ Add Subrace"."""
+        for widget in self.subraces_container.winfo_children():
+            widget.destroy()
+        self._subrace_cards = {}
+        for w in (self.subraces_header, self.subraces_hint, self.subraces_container):
+            w.pack_forget()                      # packed again below, after the traits
+        manager = get_lineage_manager()
+        if lineage is None or manager.parent_of(lineage) is not None:
+            for w in (self.subraces_header, self.subraces_hint, self.subraces_container):
+                w.pack_forget()
+            return
+        setting = get_settings_manager().settings.legacy_content_filter
+        subraces = manager.subraces_of(lineage.name, setting)
+        if not subraces and self.on_add_subrace is None:
+            for w in (self.subraces_header, self.subraces_hint, self.subraces_container):
+                w.pack_forget()
+            return
+        self.subraces_header.pack(fill="x", pady=(20, 5))
+        if self.on_add_subrace is not None:
+            self.add_subrace_btn.pack(side="right")
+        else:
+            self.add_subrace_btn.pack_forget()
+        plain = display_name(lineage.name)
+        self.subraces_hint.configure(
+            text=(f"A {plain} character can pick one of these subraces on the character sheet."
+                  if subraces else f"{plain} has no subraces yet."))
+        self.subraces_hint.pack(fill="x", pady=(0, 8))
+        self.subraces_container.pack(fill="x")
+        for sub in subraces:
+            self._subrace_card(sub)
+
+    def _subrace_card(self, sub: Lineage):
+        """One subrace: a header (▶ name, source, Edit/Delete for your own) that opens its details."""
+        card = ctk.CTkFrame(self.subraces_container, fg_color=self.theme.get_current_color('bg_secondary'),
+                            corner_radius=8)
+        card.pack(fill="x", pady=4)
+        header = ctk.CTkFrame(card, fg_color="transparent")
+        header.pack(fill="x", padx=12, pady=8)
+        arrow = ctk.CTkLabel(header, text="\u25b6", font=ui_font("body"), width=20)
+        arrow.pack(side="left")
+        title = f"* {display_name(sub.name)}" if sub.is_custom else display_name(sub.name)
+        name = ctk.CTkLabel(header, text=title, font=ui_font("subheading", 13, bold=True),
+                            text_color=self.theme.get_current_color('accent_text'))
+        name.pack(side="left", padx=5)
+        if sub.is_custom and self.on_delete_subrace is not None:
+            ctk.CTkButton(header, text="Delete", height=24, width=60,
+                          fg_color=self.theme.get_current_color('button_danger'),
+                          hover_color=self.theme.get_current_color('button_danger_hover'),
+                          text_color=self.theme.get_current_color('text_primary'),
+                          command=lambda: self.on_delete_subrace(sub)).pack(side="right", padx=(5, 0))
+        if sub.is_custom and self.on_edit_subrace is not None:
+            ctk.CTkButton(header, text="Edit", height=24, width=60,
+                          fg_color=self.theme.get_current_color('button_normal'),
+                          hover_color=self.theme.get_current_color('button_hover'),
+                          text_color=self.theme.get_current_color('text_primary'),
+                          command=lambda: self.on_edit_subrace(sub)).pack(side="right", padx=(10, 0))
+        source = sub.source or ""
+        if source:
+            if not sub.is_official:
+                source += " (Unofficial)"
+            if sub.is_legacy:
+                source += " [Legacy]"
+            ctk.CTkLabel(header, text=f"Source: {source}", font=ui_font("small", 10),
+                         text_color=self.theme.get_text_secondary()).pack(side="right")
+
+        state = {"open": False, "body": None}
+
+        def toggle(_e=None):
+            if state["open"]:
+                state["body"].pack_forget()
+                arrow.configure(text="\u25b6")
+                state["open"] = False
+                return
+            if state["body"] is None:
+                state["body"] = ctk.CTkFrame(card, fg_color="transparent")
+                self._fill_subrace(state["body"], sub)
+            state["body"].pack(fill="x", padx=12, pady=(0, 12))
+            arrow.configure(text="\u25bc")
+            state["open"] = True
+
+        for widget in (header, arrow, name):
+            widget.bind("<Button-1>", toggle)
+            if self.on_subrace_menu is not None:
+                bind_right_click(widget, lambda e: self.on_subrace_menu(sub, e.x_root, e.y_root))
+        self._subrace_cards[sub.name.lower()] = (card, toggle, state)
+
+    def _fill_subrace(self, body, sub: Lineage):
+        """A subrace's details: what differs from its lineage, the description and its traits."""
+        from ui.rich_text_utils import render_description_blocks
+        parent = get_lineage_manager().parent_of(sub)
+        facts = []
+        if parent is None or sub.creature_type != parent.creature_type:
+            facts.append(f"Creature Type: {sub.creature_type}")
+        if parent is None or sub.size != parent.size:
+            facts.append(f"Size: {sub.size}")
+        if parent is None or sub.speed != parent.speed:
+            facts.append(f"Speed: {sub.speed} feet")
+        if facts:
+            ctk.CTkLabel(body, text=" \u00b7 ".join(facts), font=ui_font("body"), anchor="w").pack(fill="x")
+        plain = display_name(parent.name) if parent is not None else ""
+        note = (f"This subrace lists all of its traits, so the {plain} traits above don't apply."
+                if sub.replaces_parent_traits else f"Characters also get the {plain} traits above.")
+        ctk.CTkLabel(body, text=note, font=ui_font("small"), text_color=self.theme.get_text_secondary(),
+                     anchor="w", justify="left", wraplength=540).pack(fill="x", pady=(2, 8))
+        if sub.description:
+            holder = ctk.CTkFrame(body, fg_color="transparent")
+            holder.pack(fill="x", pady=(0, 8))
+            render_description_blocks(holder, sub.description, self.theme, bg_color='bg_secondary')
+        for trait in sub.traits:
+            self._render_trait(trait, parent=body, bg='bg_primary')
+
+    def open_subrace(self, name: str) -> bool:
+        """Open a subrace's card and scroll it into view (from search or after adding one)."""
+        entry = self._subrace_cards.get((name or "").lower())
+        if entry is None:
+            return False
+        card, toggle, state = entry
+        if not state["open"]:
+            toggle()
+
+        def scroll():
+            try:
+                canvas = self.scroll_frame._parent_canvas
+                self.update_idletasks()
+                canvas.configure(scrollregion=canvas.bbox("all"))
+                top = card.winfo_rooty() - self.scroll_frame.winfo_rooty()
+                total = max(1, self.scroll_frame.winfo_reqheight(), self.scroll_frame.winfo_height())
+                canvas.yview_moveto(max(0.0, min(1.0, (top - 10) / total)))
+            except Exception:
+                pass
+        self.after(150, scroll)
+        return True
+
     def _clear_traits(self):
         """Clear all trait widgets."""
         for widget in self._trait_widgets:
             widget.destroy()
         self._trait_widgets = []
     
-    def _render_trait(self, trait: LineageTrait):
-        """Render a single trait with support for markdown tables and spell links."""
+    def _render_trait(self, trait: LineageTrait, parent=None, bg: str = 'bg_secondary'):
+        """Render a single trait with support for markdown tables and spell links (``parent``: where;
+        the Traits section unless given)."""
         # Trait frame
         trait_frame = ctk.CTkFrame(
-            self.traits_container,
-            fg_color=self.theme.get_current_color('bg_secondary'),
+            parent if parent is not None else self.traits_container,
+            fg_color=self.theme.get_current_color(bg),
             corner_radius=8
         )
         trait_frame.pack(fill="x", pady=2)
-        self._trait_widgets.append(trait_frame)
+        if parent is None:
+            self._trait_widgets.append(trait_frame)
         
         inner = ctk.CTkFrame(trait_frame, fg_color="transparent")
         inner.pack(fill="x", expand=True, padx=10, pady=6)
@@ -154,7 +335,7 @@ class LineageDetailPanel(VersionedDetailBase):
         # Trait description with dynamic resizing
         if trait.description:
             from ui.rich_text_utils import render_description_blocks
-            render_description_blocks(inner, trait.description, self.theme, bg_color='bg_secondary')
+            render_description_blocks(inner, trait.description, self.theme, bg_color=bg)
     
     def _render_description(self, text: str):
         """Render description with bold text and dynamic resizing."""
@@ -180,6 +361,7 @@ class LineageDetailPanel(VersionedDetailBase):
         """Display details for a lineage (``versions``: every version offered in the Source drop-down)."""
         self._current_lineage = lineage
         self._versions = list(versions or [])
+        self._show_family(lineage)
         
         if lineage is None:
             self.name_label.configure(text="Select a lineage")
@@ -192,6 +374,7 @@ class LineageDetailPanel(VersionedDetailBase):
             self.traits_header.pack_forget()
             self.traits_container.pack_forget()
             self._clear_traits()
+            self._show_subraces(None)
             return
         
         # Name (with custom indicator)
@@ -238,6 +421,8 @@ class LineageDetailPanel(VersionedDetailBase):
         else:
             self.traits_header.pack_forget()
             self.traits_container.pack_forget()
+
+        self._show_subraces(lineage)
 
 
 class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
@@ -301,12 +486,17 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         """Create the right-click context menu for lineages."""
         self._build_context_menu([
             ("Set as Character Lineage", self._context_set_lineage),
+            ("Add Subrace...", self._context_add_subrace),
             ("Compare", self._context_compare),
         ])
 
     def _create_panes(self):
         self._create_panes_with_container(
             LineageListPanel, LineageDetailPanel, self._on_lineage_selected, self._on_lineage_right_click)
+        self.detail_panel.on_add_subrace = self._add_subrace
+        self.detail_panel.on_edit_subrace = self._edit_subrace
+        self.detail_panel.on_delete_subrace = self._delete_subrace
+        self.detail_panel.on_subrace_menu = self._on_subrace_right_click
 
     def _create_compare_panel(self):
         """Create the compare lineage panel (hidden initially)."""
@@ -375,10 +565,15 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         official_filter = self.official_var.get()
         min_speed = self.min_speed_var.get()
 
+        # Subraces aren't list entries: they are a section of their lineage's page, and a search
+        # that finds a subrace lists its lineage
+        family = self.lineage_manager.family()
         filtered = []
-        for lineage in self._all_lineages:
-            # Search filter
-            if not self._passes_search(search, lineage.name, [t.name for t in lineage.traits]):
+        for lineage in family.top_level(self._all_lineages):
+            # Search filter (the lineage, or one of its subraces)
+            if not self._passes_search(search, lineage.name, [t.name for t in lineage.traits]) and not any(
+                    self._passes_search(search, sub.name, [t.name for t in sub.traits])
+                    for sub in family.subraces(lineage)):
                 continue
 
             # Size filter
@@ -410,8 +605,9 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
 
         # One entry per lineage: its versions (2024, 2014, a 2014 book's update) are switched in the
         # detail panel's Source drop-down; the Legacy content setting decides which are offered
-        filtered = self._sorted(self._catalog.collapse(filtered, self.settings_manager.settings.legacy_content_filter))
-        
+        setting = self.settings_manager.settings.legacy_content_filter
+        filtered = self._sorted(self._catalog.collapse(filtered, setting))
+
         self._filtered_lineages = filtered
         
         # Preserve selection if possible
@@ -452,6 +648,53 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
                     parent=self
                 )
     
+    def _context_add_subrace(self):
+        """Make a new subrace of the right-clicked lineage (of its lineage, for a subrace)."""
+        lineage = self._context_lineage
+        if lineage is None:
+            return
+        lineage = self.lineage_manager.parent_of(lineage) or lineage
+        self._add_subrace(lineage)
+
+    def _add_subrace(self, parent: Lineage):
+        dialog = LineageEditorDialog(self.winfo_toplevel(), self.lineage_manager, parent_lineage=parent)
+        dialog.grab_set()
+        self.wait_window(dialog)
+        if dialog.result:
+            self._load_lineages()
+            self.select_lineage(dialog.result.name)
+
+    def _show_saved(self, name: str):
+        """Select what was just saved: a lineage in the list, a subrace as its lineage's open card."""
+        found = self._catalog.find(name)
+        if found is not None and self.lineage_manager.parent_of(found) is not None:
+            self.select_lineage(name)
+        else:
+            self.list_panel.select_when_listed(name)
+
+    def _edit_subrace(self, subrace: Lineage):
+        dialog = LineageEditorDialog(self.winfo_toplevel(), self.lineage_manager, lineage=subrace)
+        dialog.grab_set()
+        self.wait_window(dialog)
+        if dialog.result:
+            self._load_lineages()
+            self.select_lineage(dialog.result.name)
+
+    def _delete_subrace(self, subrace: Lineage):
+        if not subrace.is_custom:
+            return
+        if messagebox.askyesno("Confirm Delete", f"Are you sure you want to delete the subrace '{subrace.name}'?",
+                               parent=self):
+            parent = self.lineage_manager.parent_of(subrace)
+            self.lineage_manager.remove_lineage(subrace.name)
+            self._load_lineages()
+            if parent is not None:
+                self.select_lineage(parent.name)
+
+    def _on_subrace_right_click(self, subrace: Lineage, x: int, y: int):
+        """Right-click on a subrace card: the same menu as a list entry, for the subrace."""
+        self._on_lineage_right_click(subrace, x, y)
+
     def _context_compare(self):
         """Show compare panel from context menu."""
         if self._context_lineage:
@@ -497,7 +740,7 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
 
         if dialog.result:
             self._load_lineages()
-            self.list_panel.select_when_listed(dialog.result.name)
+            self._show_saved(dialog.result.name)
 
     def _on_add_lineage_from_text(self):
         """Paste a block of text, auto-detect lineage fields, and review each draft."""
@@ -522,7 +765,7 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
 
         if added:
             self._load_lineages()
-            self.list_panel.select_when_listed(added[-1])
+            self._show_saved(added[-1])
             announce_added(added, "lineages")
 
     def _on_edit_lineage(self):
@@ -548,7 +791,7 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         
         if dialog.result:
             self._load_lineages()
-            self.list_panel.select_when_listed(dialog.result.name)
+            self._show_saved(dialog.result.name)
     
     def _on_delete_lineage(self):
         """Delete the selected lineage."""
@@ -565,9 +808,16 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
             )
             return
         
+        question = f"Are you sure you want to delete '{lineage.name}'?"
+        kids = [l for l in self.lineage_manager.family().subraces(lineage)
+                if l.name.lower() != lineage.name.lower()]
+        versions = [v for v in self._catalog.versions(lineage) if v.name.lower() != lineage.name.lower()]
+        if kids and not versions:
+            question += (f"\n\nIts {len(kids)} subrace{'s' if len(kids) != 1 else ''} will be listed as "
+                         "lineages of their own.")
         if messagebox.askyesno(
             "Confirm Delete",
-            f"Are you sure you want to delete '{lineage.name}'?",
+            question,
             parent=self
         ):
             self.lineage_manager.remove_lineage(lineage.name)
@@ -578,8 +828,15 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         self._load_lineages()
     
     def select_lineage(self, name: str) -> bool:
-        """Select a lineage by name. Returns True if found."""
-        return self.list_panel.select_lineage(name, self._catalog.find(name))
+        """Select a lineage by name. Returns True if found. A subrace selects its lineage and opens its card."""
+        found = self._catalog.find(name)
+        parent = self.lineage_manager.parent_of(found) if found is not None else None
+        if parent is not None:
+            if not self.list_panel.select_lineage(parent.name, self._catalog.find(parent.name)):
+                return False
+            self.after_idle(lambda: self.detail_panel.open_subrace(found.name))
+            return True
+        return self.list_panel.select_lineage(name, found)
 
 
 class LineageEditorBody(EditorBody):
@@ -587,7 +844,8 @@ class LineageEditorBody(EditorBody):
     
     def __init__(self, parent, lineage_manager: LineageManager, lineage: Optional[Lineage] = None,
                  prefill_lineage: Optional[Lineage] = None, review_fields: Optional[List[str]] = None,
-                 batch_progress: str = ""):
+                 batch_progress: str = "", parent_lineage: Optional[Lineage] = None):
+        """``parent_lineage``: start a new subrace of this lineage (its type, size and speed filled in)."""
         super().__init__(parent)
 
         self.lineage_manager = lineage_manager
@@ -617,6 +875,8 @@ class LineageEditorBody(EditorBody):
         elif prefill_lineage:
             self._populate_from_lineage(prefill_lineage)
             self._apply_review_highlights()
+        elif parent_lineage is not None:
+            self._start_subrace(parent_lineage)
     
     def _create_widgets(self):
         """Create the editor UI."""
@@ -626,6 +886,27 @@ class LineageEditorBody(EditorBody):
 
         # Name
         self.name_entry = self._add_entry_field(self.scroll, "Name:")
+
+        # Subrace of: a subrace is listed under its lineage and picked in the sheet's Subrace drop-down
+        self._field_label(self.scroll, "Subrace of:")
+        parent_row = ctk.CTkFrame(self.scroll, fg_color="transparent")
+        parent_row.pack(fill="x", pady=(5, 0))
+        self.parent_combo = ScrollableComboBox(
+            parent_row, width=260, height=35, values=self._parent_choices(), state="readonly",
+            command=lambda _v: self._update_parent_widgets())
+        self.parent_combo.pack(side="left")
+        self.parent_combo.set(self.NO_PARENT)
+        self.replaces_var = ctk.BooleanVar(value=False)
+        self.replaces_check = ctk.CTkCheckBox(
+            self.scroll, text="Lists all of its traits (the lineage's traits are not added)",
+            variable=self.replaces_var, font=ui_font("body"))
+        self.parent_hint = ctk.CTkLabel(
+            self.scroll, text="A subrace's traits are added to its lineage's traits. A trait with the same name "
+                              "as one of the lineage's replaces it.",
+            font=ui_font("small"), text_color=self.theme.get_text_secondary(), anchor="w", justify="left",
+            wraplength=560)
+        self._parent_spacer = ctk.CTkFrame(self.scroll, fg_color="transparent", height=10)
+        self._parent_spacer.pack(fill="x")
 
         # Row for creature type, size, speed
         stats_frame = ctk.CTkFrame(self.scroll, fg_color="transparent")
@@ -686,6 +967,48 @@ class LineageEditorBody(EditorBody):
 
         self._add_save_buttons_left(self.scroll)
 
+    NO_PARENT = "(None: a lineage of its own)"
+
+    def _parent_choices(self) -> List[str]:
+        """Lineages a subrace can belong to: every lineage that isn't itself a subrace, once per entry."""
+        own = legacy_pair_key(self.editing_lineage.name) if self.editing_lineage else None
+        names, seen = [], set()
+        for lineage in self.lineage_manager.family().top_level():
+            key = legacy_pair_key(lineage.name)
+            if key in seen or key == own:
+                continue
+            seen.add(key)
+            names.append(display_name(lineage.name))
+        return [self.NO_PARENT] + sorted(names, key=str.lower)
+
+    def _update_parent_widgets(self):
+        """The trait options only matter for a subrace."""
+        if self.parent_combo.get() != self.NO_PARENT:
+            if not self.replaces_check.winfo_manager():
+                self.replaces_check.pack(anchor="w", pady=(8, 0), before=self._parent_spacer)
+                self.parent_hint.pack(fill="x", pady=(4, 0), before=self._parent_spacer)
+        else:
+            self.replaces_check.pack_forget()
+            self.parent_hint.pack_forget()
+
+    def _set_parent(self, parent: str, replaces: bool = False):
+        parent = display_name(parent or "")
+        if parent and parent not in self.parent_combo.cget("values"):
+            self.parent_combo.configure(values=list(self.parent_combo.cget("values")) + [parent])
+        self.parent_combo.set(parent or self.NO_PARENT)
+        self.replaces_var.set(bool(replaces))
+        self._update_parent_widgets()
+
+    def _start_subrace(self, parent: Lineage):
+        """A new subrace of ``parent``: its creature type, size and speed to start from."""
+        self._set_parent(parent.name)
+        self.creature_type_entry.delete(0, "end")
+        self.creature_type_entry.insert(0, parent.creature_type or "Humanoid")
+        if parent.size:
+            self.size_combo.set(parent.size)
+        self.speed_entry.delete(0, "end")
+        self.speed_entry.insert(0, str(parent.speed))
+
     def _add_trait(self, name: str = "", description: str = "", roll_effects=None, spells=None):
         """Add a trait entry."""
         frame, inner, name_entry, desc_entry = self._add_card(
@@ -719,6 +1042,7 @@ class LineageEditorBody(EditorBody):
     def _populate_from_lineage(self, lineage: Lineage):
         """Populate fields from existing lineage."""
         self.name_entry.insert(0, lineage.name)
+        self._set_parent(lineage.parent, lineage.replaces_parent_traits)
         self.creature_type_entry.delete(0, "end")
         self.creature_type_entry.insert(0, lineage.creature_type)
         self.size_combo.set(lineage.size)
@@ -773,6 +1097,19 @@ class LineageEditorBody(EditorBody):
                 raise ValueError("Speed must be a number.")
             speed = 30
         
+        parent = self.parent_combo.get()
+        parent = "" if parent == self.NO_PARENT else parent.strip()
+        if parent and legacy_pair_key(parent) == legacy_pair_key(name):
+            if strict:
+                raise ValueError("A lineage can't be a subrace of itself.")
+            parent = ""
+        if parent and self.editing_lineage is not None and \
+                self.lineage_manager.family().has_subraces(self.editing_lineage):
+            if strict:
+                raise ValueError(f"{self.editing_lineage.name} has subraces of its own, so it can't be a "
+                                 "subrace. Move its subraces first.")
+            parent = ""
+
         # Gather traits
         from spell_grants import default_lookup, parse_trait_spells
         traits = []
@@ -800,7 +1137,9 @@ class LineageEditorBody(EditorBody):
             source=self.source_entry.get().strip(),
             is_official=False,
             is_custom=True,
-            is_legacy=False
+            is_legacy=False,
+            parent=parent,
+            replaces_parent_traits=bool(parent) and bool(self.replaces_var.get()),
         )
 
     def _accept(self, lineage):

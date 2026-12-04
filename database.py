@@ -50,7 +50,7 @@ class SpellDatabase(CollectionStoreMixin):
     """SQLite database handler for spell storage."""
     
     DEFAULT_DB_PATH = "spellbook.db"
-    SCHEMA_VERSION = 32  # bundled random tables
+    SCHEMA_VERSION = 33  # subraces belong to their lineage
     
     # Protected tags that users cannot add/remove (case-insensitive)
     PROTECTED_TAGS = {"Official", "Unofficial"}
@@ -533,6 +533,45 @@ class SpellDatabase(CollectionStoreMixin):
                 cursor.execute("UPDATE schema_version SET version = 32")
                 current_version = 32
 
+        # Migration to version 33: subraces belong to their lineage (subraces.py). The bundled 2014
+        # subraces ("Hill Dwarf", "Tiefling (Bloodline of Zariel)") get the parent legacy_2014.json
+        # now names, and the user's own entries that are named like one get a parent too. Each was a
+        # complete lineage until now, so it keeps all its traits (replaces_parent_traits): nothing a
+        # character has changes. Only rows without a parent are touched.
+        if current_version < 33:
+            if self._assign_subrace_parents(cursor):
+                cursor.execute("UPDATE schema_version SET version = 33")
+                current_version = 33
+
+    def _assign_subrace_parents(self, cursor) -> bool:
+        """Version 33: give the stand-alone subrace rows their parent lineage. Returns True on success."""
+        try:
+            from subraces import guess_parent
+
+            bundled = {}
+            for item in self._legacy_bundle().get('lineages', []):
+                if item.get('parent'):
+                    bundled[item['name'].lower()] = item['parent']
+            cursor.execute("SELECT id, name, is_custom FROM lineages WHERE COALESCE(parent, '') = ''")
+            rows = [(r[0], r[1], r[2]) for r in cursor.fetchall()]
+            names = [name for _id, name, _custom in rows]
+            # bundled rows are told by the bundle; the user's own by their name
+            guessed = {}
+            for row_id, name, is_custom in rows:
+                parent = guess_parent(name, names) if is_custom else bundled.get(name.lower(), "")
+                if parent:
+                    guessed[name.lower()] = parent
+            for row_id, name, _custom in rows:
+                parent = guessed.get(name.lower(), "")
+                parent = guessed.get(parent.lower(), parent)          # only one level: a subrace's subrace
+                if parent and parent.lower() != name.lower():         # belongs to the top lineage
+                    cursor.execute("UPDATE lineages SET parent = ?, replaces_parent_traits = 1 WHERE id = ?",
+                                   (parent, row_id))
+            return True
+        except Exception as e:
+            print(f"Error assigning subrace parents (will retry next launch): {e}")
+            return False
+
     def _create_content_tables(self, cursor):
         """Create tables for lineages, feats, backgrounds, and classes."""
         # Lineages table
@@ -829,6 +868,8 @@ class SpellDatabase(CollectionStoreMixin):
             ("monsters", "spell_id", "INTEGER REFERENCES spells(id) ON DELETE CASCADE"),
             ("monsters", "gear_json", "TEXT DEFAULT '[]'"),
             ("monsters", "skills_text", "TEXT DEFAULT ''"),
+            ("lineages", "parent", "TEXT DEFAULT ''"),
+            ("lineages", "replaces_parent_traits", "INTEGER NOT NULL DEFAULT 0"),
         ):
             cursor.execute(f"PRAGMA table_info({_table})")
             _existing = {row[1] for row in cursor.fetchall()}

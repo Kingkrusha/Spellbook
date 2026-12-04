@@ -78,6 +78,8 @@ def _record_refs(kind: str, record: dict) -> Iterable[Tuple[str, str]]:
             yield from _record_refs("subclasses", sub)
     if kind == "subclasses" and record.get("parent_class"):
         yield "classes", str(record["parent_class"])
+    if kind == "lineages" and record.get("parent"):          # a subrace travels with its own lineage
+        yield "lineages", str(record["parent"])
 
 
 def homebrew_closure(seeds: Iterable[Tuple[str, str]], spell_manager=None

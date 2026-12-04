@@ -23,9 +23,11 @@ CASES = {
         plural="lineages",
         full={"name": "T-Lineage", "description": "d", "creature_type": "Fey", "size": "Small", "speed": 25,
               "traits": [{"name": "Step", "description": "Hop."}], "source": "HB",
-              "is_official": False, "is_custom": True, "is_legacy": True},
+              "is_official": False, "is_custom": True, "is_legacy": True, "parent": "Elf",
+              "replaces_parent_traits": True},
         defaults={"description": "", "creature_type": "Humanoid", "size": "Medium", "speed": 30, "traits": [],
-                  "source": "", "is_official": True, "is_custom": False, "is_legacy": False}),
+                  "source": "", "is_official": True, "is_custom": False, "is_legacy": False, "parent": "",
+                  "replaces_parent_traits": False}),
     "feat": dict(
         plural="feats",
         full={"name": "T-Feat", "type": "General", "is_spellcasting": True, "spell_lists": ["Wizard"],

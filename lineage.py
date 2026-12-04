@@ -59,7 +59,13 @@ class Lineage:
     is_official: bool = True
     is_custom: bool = False
     is_legacy: bool = False
-    
+    # A subrace names the lineage it belongs to (its display name, so "Dwarf" covers "Dwarf (Legacy)"
+    # too). Its traits are added to the parent's (a trait with the same name replaces the parent's
+    # one) unless replaces_parent_traits: then it already lists every trait, as the 2014 books
+    # printed their subraces ("Hill Dwarf" repeats all the dwarf traits).
+    parent: str = ""
+    replaces_parent_traits: bool = False
+
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""
         return {
@@ -72,7 +78,9 @@ class Lineage:
             "source": self.source,
             "is_official": self.is_official,
             "is_custom": self.is_custom,
-            "is_legacy": self.is_legacy
+            "is_legacy": self.is_legacy,
+            "parent": self.parent,
+            "replaces_parent_traits": self.replaces_parent_traits,
         }
     
     @classmethod
@@ -92,7 +100,9 @@ class Lineage:
             source=data.get("source", ""),
             is_official=data.get("is_official", True),
             is_custom=data.get("is_custom", False),
-            is_legacy=data.get("is_legacy", False)
+            is_legacy=data.get("is_legacy", False),
+            parent=(data.get("parent") or "").strip(),
+            replaces_parent_traits=bool(data.get("replaces_parent_traits", False)),
         )
     
     def get_traits_summary(self) -> str:
@@ -154,6 +164,44 @@ class LineageManager(DbBackedManager):
             return Lineage.from_dict(data)
         return None
     
+    # ---- subraces (see subraces.py)
+
+    def family(self):
+        """Who is whose subrace, for the current lineages (rebuilt when the collection changes)."""
+        from subraces import Family
+        lineages = self.lineages
+        if getattr(self, "_family_for", None) is not lineages:
+            self._family = Family(lineages)
+            self._family_for = lineages
+        return self._family
+
+    def resolve(self, name: str) -> Optional[Lineage]:
+        """What a character whose lineage is ``name`` has: a subrace joined to its parent's traits.
+
+        Use this (not get_lineage) wherever a character's traits, speed or spells are worked out.
+        """
+        lineage = self.get_lineage(name) if name else None
+        if lineage is None or not lineage.parent:
+            return lineage
+        return self.family().merged(lineage)
+
+    def parent_of(self, lineage: Optional[Lineage]) -> Optional[Lineage]:
+        return self.family().parent_of(lineage) if lineage is not None else None
+
+    def subraces_of(self, name: str, legacy_filter: str = "show_all") -> List[Lineage]:
+        """The subraces of the lineage called ``name`` (any of its versions), allowed by the Legacy setting."""
+        family = self.family()
+        lineage = family.find(name)
+        return sorted(apply_legacy_filter(family.subraces(lineage), legacy_filter), key=lambda l: l.name.lower())
+
+    def split_choice(self, name: str):
+        """A character's lineage as (lineage, subrace) for the character sheet's two drop-downs."""
+        return self.family().split(name)
+
+    def get_top_level_names(self, legacy_filter: str = "show_all") -> List[str]:
+        """Names of the lineages that are not subraces, filtered by the Legacy content setting."""
+        return [l.name for l in apply_legacy_filter(self.family().top_level(), legacy_filter)]
+
     def get_all_creature_types(self) -> List[str]:
         """Get all unique creature types from lineages."""
         types = set()
