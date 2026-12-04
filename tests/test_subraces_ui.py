@@ -82,14 +82,22 @@ def test_lineages_page_groups_subraces(tk_root):
         view = LineagesView(frame)
         view.pack(fill="both", expand=True)
         pump(tk_root, 0.2)
-        view.search_var.set("hill")
+        view.search_var.set("dwarf")
         view._on_filter_changed(immediate=True)
         pump(tk_root, 0.1)
         listed = [l.name for l in view._filtered_lineages]
-        assert listed[:2] == ["Dwarf", "Hill Dwarf"]                  # the subrace brings its lineage along
+        assert listed[0] == "Dwarf" and "Hill Dwarf" in listed[1:]     # subraces right under their lineage
         panel = view.list_panel
         assert panel.row_text(view._filtered_lineages[1]).strip().startswith("↳")
         assert not panel.row_text(view._filtered_lineages[0]).startswith(" ")
+        view.search_var.set("hill")
+        view._on_filter_changed(immediate=True)
+        pump(tk_root, 0.1)
+        assert [l.name for l in view._filtered_lineages] == ["Hill Dwarf"]   # its lineage didn't match
+        assert not panel.row_text(view._filtered_lineages[0]).startswith(" ")
+        view.search_var.set("")
+        view._on_filter_changed(immediate=True)
+        pump(tk_root, 0.1)
         view.list_panel.select_lineage("Dwarf")
         pump(tk_root, 0.1)
         assert "Hill Dwarf" in view.detail_panel.family_label.cget("text")

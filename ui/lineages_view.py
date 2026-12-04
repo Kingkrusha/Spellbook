@@ -476,10 +476,9 @@ class LineagesView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         setting = self.settings_manager.settings.legacy_content_filter
         filtered = self._sorted(self._catalog.collapse(filtered, setting))
 
-        # Each subrace goes right under its lineage (subraces.py); a subrace that matched brings its
-        # lineage along even if the lineage itself didn't, so it's never listed on its own
-        grouped = self.lineage_manager.family().grouped(
-            filtered, keep_parents=self._catalog.collapse(self._all_lineages, setting))
+        # Each subrace goes right under its lineage (subraces.py); one whose lineage didn't match the
+        # filters is listed on its own (its detail panel still says which lineage it belongs to)
+        grouped = self.lineage_manager.family().grouped(filtered)
         filtered = [lineage for lineage, _depth in grouped]
         subraces = [lineage for lineage, depth in grouped if depth]
 
