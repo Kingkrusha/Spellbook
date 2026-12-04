@@ -63,17 +63,6 @@ def test_merged_traits():
     assert merge_traits(dwarf, deep).traits[1].name == "Resilience"
 
 
-def test_grouped_puts_subraces_under_parent():
-    dwarf, elf = L("Dwarf"), L("Elf")
-    hill, high = L("Hill Dwarf", parent="Dwarf"), L("High Elf", parent="Elf")
-    fam = Family([dwarf, elf, hill, high])
-    out = fam.grouped([dwarf, elf, high, hill], keep_parents=[dwarf, elf])
-    assert [(l.name, d) for l, d in out] == [("Dwarf", 0), ("Hill Dwarf", 1), ("Elf", 0), ("High Elf", 1)]
-    # a matching subrace brings its lineage along
-    out = fam.grouped([high], keep_parents=[dwarf, elf])
-    assert [(l.name, d) for l, d in out] == [("Elf", 0), ("High Elf", 1)]
-
-
 def test_database_migration_and_manager(tmp_path):
     """An older database: bundled 2014 subraces and the user's own named-like-a-subrace entries get a
     parent; characters keep their traits; the manager resolves a custom subrace onto its lineage."""

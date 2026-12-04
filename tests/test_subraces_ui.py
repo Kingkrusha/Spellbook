@@ -82,28 +82,32 @@ def test_lineages_page_groups_subraces(tk_root):
         view = LineagesView(frame)
         view.pack(fill="both", expand=True)
         pump(tk_root, 0.2)
-        view.search_var.set("dwarf")
-        view._on_filter_changed(immediate=True)
-        pump(tk_root, 0.1)
         listed = [l.name for l in view._filtered_lineages]
-        assert listed[0] == "Dwarf" and "Hill Dwarf" in listed[1:]     # subraces right under their lineage
-        panel = view.list_panel
-        assert panel.row_text(view._filtered_lineages[1]).strip().startswith("↳")
-        assert not panel.row_text(view._filtered_lineages[0]).startswith(" ")
-        view.search_var.set("hill")
+        assert "Dwarf" in listed and "Hill Dwarf" not in listed          # subraces aren't list entries
+        view.search_var.set("hill dwarf")
         view._on_filter_changed(immediate=True)
         pump(tk_root, 0.1)
-        assert [l.name for l in view._filtered_lineages] == ["Hill Dwarf"]   # its lineage didn't match
-        assert not panel.row_text(view._filtered_lineages[0]).startswith(" ")
+        assert [l.name for l in view._filtered_lineages] == ["Dwarf"]     # a search finds the subrace's lineage
         view.search_var.set("")
         view._on_filter_changed(immediate=True)
         pump(tk_root, 0.1)
         view.list_panel.select_lineage("Dwarf")
         pump(tk_root, 0.1)
-        assert "Hill Dwarf" in view.detail_panel.family_label.cget("text")
-        view.list_panel.select_lineage("Hill Dwarf")
+        panel = view.detail_panel
+        assert panel.subraces_header.winfo_manager()
+        assert "hill dwarf" in panel._subrace_cards and "mountain dwarf" in panel._subrace_cards
+        card, toggle, state = panel._subrace_cards["hill dwarf"]
+        assert not state["open"]
+        toggle()
+        pump(tk_root, 0.05)
+        assert state["open"] and state["body"].winfo_children()
+        # going to a subrace (global search) selects its lineage and opens the card
+        view.list_panel.select_lineage("Goliath")
         pump(tk_root, 0.1)
-        assert view.detail_panel.family_label.cget("text").startswith("A subrace of Dwarf")
+        assert view.select_lineage("Mountain Dwarf")
+        pump(tk_root, 0.2)
+        assert view.list_panel.get_selected_lineage().name == "Dwarf"
+        assert panel._subrace_cards["mountain dwarf"][2]["open"]
     finally:
         frame.destroy()
         tk_root.update()

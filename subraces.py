@@ -97,49 +97,6 @@ class Family:
             return lineage
         return merge_traits(parent, lineage)
 
-    def grouped(self, ordered: Sequence, keep_parents: Iterable = ()) -> List[Tuple[object, int]]:
-        """A list in display order with each subrace right under its parent: [(lineage, depth)].
-
-        ``ordered`` is the filtered, sorted list (one item per entry). A subrace whose parent isn't in
-        it brings the parent along (from ``keep_parents``, the unfiltered entries), so it is never shown
-        without the lineage it belongs to.
-        """
-        top, kids = [], {}
-        for lin in ordered:
-            key = self.parent_key(lin)
-            if key:
-                kids.setdefault(key, []).append(lin)
-            else:
-                top.append(lin)
-        present = {legacy_pair_key(l.name) for l in top}
-        spare = {}
-        for lin in keep_parents:
-            if not self.is_subrace(lin):
-                spare.setdefault(legacy_pair_key(lin.name), lin)
-        for key in kids:
-            if key not in present and key in spare:
-                top.append(spare[key])
-                present.add(key)
-        # parents brought along go where the sort would put them: keep ``ordered``'s order for the rest
-        order = {id(l): i for i, l in enumerate(ordered)}
-        top.sort(key=lambda l: order.get(id(l), _name_rank(l, ordered)))
-        out: List[Tuple[object, int]] = []
-        for lin in top:
-            out.append((lin, 0))
-            out.extend((child, 1) for child in kids.pop(legacy_pair_key(lin.name), []))
-        for orphans in kids.values():          # parent filtered away and not available: list them alone
-            out.extend((child, 0) for child in orphans)
-        return out
-
-
-def _name_rank(lineage, ordered) -> float:
-    """Where a parent that didn't match the filters goes: just before its first subrace."""
-    key = legacy_pair_key(lineage.name)
-    for i, lin in enumerate(ordered):
-        if legacy_pair_key(getattr(lin, "parent", "") or "") == key:
-            return i - 0.5
-    return float(len(ordered))
-
 
 def merge_traits(parent, subrace):
     """``subrace`` with the parent's traits first; a subrace trait with the same name replaces the parent's."""
