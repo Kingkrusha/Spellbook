@@ -20,7 +20,7 @@ from theme import get_theme_manager
 from typography import ui_font
 from ui.bulk_actions import BulkActionsMixin
 from ui.collection_page import CollectionPageMixin
-from ui.editor_host import DialogWindow, EditorBody
+from ui.editor_host import DialogWindow, EditorBody, EmbeddedWindow
 from ui.extra_fields import show_extra_fields
 from ui.filter_widgets import SourceFilterMode
 from ui.item_view_base import ItemDetailBase
@@ -153,7 +153,7 @@ class BastionDetailPanel(ItemDetailBase):
 class BastionEditorBody(EditorBody):
     """The form for a facility of your own."""
 
-    def __init__(self, parent, title: str, item: Optional[Bastion] = None):
+    def __init__(self, parent, title: str, item: Optional[Bastion] = None, prefill: Optional[Bastion] = None):
         super().__init__(parent)
         self.title(title)
         self.geometry("620x760")
@@ -165,8 +165,8 @@ class BastionEditorBody(EditorBody):
         self.result = None
         self._editing = item
         self._create_widgets()
-        if item is not None:
-            self._populate(item)
+        if item is not None or prefill is not None:      # prefill: a copy to start from (Duplicate)
+            self._populate(item or prefill)
         center_on_parent(self, parent)
 
     def _create_widgets(self):
@@ -226,11 +226,10 @@ class BastionEditorBody(EditorBody):
         hirelings = self.hirelings_entry.get().strip() or "1"
         if strict and not hirelings[:1].isdigit():
             raise ValueError("Hirelings must start with a number, such as 1 or 2+.")
-        if strict and self._editing is None and self.manager.get_item(name) is not None:
-            raise ValueError(f"There is already a facility called '{name}'.")
-        if (strict and self._editing is not None and name.lower() != self._editing.name.lower()
-                and self.manager.get_item(name) is not None):
-            raise ValueError(f"There is already a facility called '{name}'.")
+        if strict and not self.EMBEDDED:              # the Studio warns about a name clash itself
+            clash = self.manager.get_item(name)
+            if clash is not None and (self._editing is None or name.lower() != self._editing.name.lower()):
+                raise ValueError(f"There is already a facility called '{clash.name}'.")
         return Bastion(
             name=name,
             level=level,
@@ -247,6 +246,10 @@ class BastionEditorBody(EditorBody):
 
 class BastionEditorDialog(BastionEditorBody, DialogWindow):
     """The facility form as a dialog."""
+
+
+class BastionEditorPanel(BastionEditorBody, EmbeddedWindow):
+    """The facility form inside the Homebrew Studio."""
 
 
 class BastionsView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
@@ -302,6 +305,12 @@ class BastionsView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
         self._add_sort_control(bar, "bastions", padx=(0, 15))
         self._add_action_buttons(bar, "+ Add Facility", 120, self._on_add_item,
                                  self._on_edit_item, self._on_delete_item, start_disabled=True)
+        self.duplicate_btn = ctk.CTkButton(
+            bar, text="Duplicate", width=80, height=35,
+            fg_color=self.theme.get_current_color('button_normal'),
+            hover_color=self.theme.get_current_color('button_hover'),
+            command=self._on_duplicate_item, state="disabled")
+        self.duplicate_btn.pack(side="right", padx=(0, 5))
 
         # The "▼ Filters" panel: level, space, hirelings; prerequisite, content, source; your fields, clear
         row = self._filter_row()
@@ -422,6 +431,7 @@ class BastionsView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
     def _on_item_selected(self, item):
         self.detail_panel.show_item(item)
         self._set_edit_buttons(item)
+        self.duplicate_btn.configure(state="normal" if item is not None else "disabled")
 
     def _on_item_right_click(self, item, x: int, y: int):
         if not item or not item.is_custom:
@@ -433,11 +443,34 @@ class BastionsView(BulkActionsMixin, CollectionPageMixin, ctk.CTkFrame):
             self.context_menu.grab_release()
 
     def _on_add_item(self):
+        from ui.studio_launch import open_in_studio
+        if open_in_studio(self, "bastions"):
+            return
         dialog = BastionEditorDialog(self.winfo_toplevel(), "Add Bastion Facility")
         self.wait_window(dialog)
-        if dialog.result and self.item_manager.add_item(dialog.result):
+        self._save_new(dialog.result)
+
+    def _on_duplicate_item(self):
+        """Start a facility of your own from the selected one (official or not)."""
+        item = self.list_panel.get_selected_item()
+        if not item:
+            return
+        name = f"{item.name} (Copy)"
+        n = 2
+        while self.item_manager.get_item(name) is not None:
+            name, n = f"{item.name} (Copy {n})", n + 1
+        copy = Bastion.from_dict({**item.to_dict(), "name": name, "is_official": False, "is_custom": True})
+        from ui.studio_launch import open_in_studio
+        if open_in_studio(self, "bastions", name=copy.name, record=copy.to_dict()):
+            return
+        dialog = BastionEditorDialog(self.winfo_toplevel(), "Duplicate Bastion Facility", prefill=copy)
+        self.wait_window(dialog)
+        self._save_new(dialog.result)
+
+    def _save_new(self, result: Optional[Bastion]):
+        if result and self.item_manager.add_item(result):
             self._load_items()
-            self.list_panel.select_when_listed(dialog.result.name)
+            self.list_panel.select_when_listed(result.name)
 
     def _on_edit_item(self):
         item = self.list_panel.get_selected_item()

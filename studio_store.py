@@ -36,10 +36,12 @@ KINDS: Dict[str, str] = {
     "magic_items": "Magic item",
     "monsters": "Monster",
     "rules": "Rules page",
+    "bastions": "Bastion facility",
 }
 
 KIND_ICONS = {"spells": "📜", "feats": "⚔️", "classes": "🎭", "subclasses": "🎭", "lineages": "🧬",
-              "backgrounds": "📖", "equipment": "🛡️", "magic_items": "✨", "monsters": "👹", "rules": "📚"}
+              "backgrounds": "📖", "equipment": "🛡️", "magic_items": "✨", "monsters": "👹", "rules": "📚",
+              "bastions": "🏰"}
 
 
 @dataclass
@@ -105,6 +107,7 @@ def record_to_object(kind: str, record: dict, spell_manager=None):
         "feats": ("feat", "Feat"), "lineages": ("lineage", "Lineage"), "backgrounds": ("background", "Background"),
         "equipment": ("equipment", "Equipment"), "magic_items": ("magic_item", "MagicItem"),
         "monsters": ("monster", "Monster"), "rules": ("rules", "RulePage"),
+        "bastions": ("bastion", "Bastion"),
     }[kind]
     return getattr(importlib.import_module(module), cls_name).from_dict(record)
 

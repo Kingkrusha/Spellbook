@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from collection_manager import ItemManagerBase
 
@@ -53,6 +53,23 @@ def space_rank(space: str) -> Optional[int]:
     except ValueError:
         return None
 
+
+
+_LEAD = re.compile(r"^\*\*(.+?)\.?\*\*")
+
+
+def sections(name: str, description: str) -> List[Tuple[str, str]]:
+    """``(title, text)`` for each part of a facility's text: the opening paragraphs under its own name, then each
+    paragraph that starts with a bold lead-in ("**Craft: Book.**") together with the paragraphs after it. The Homebrew
+    Studio compares a draft with the collection part by part."""
+    out: List[Tuple[str, List[str]]] = [(name, [])]
+    for para in (description or "").split("\n\n"):
+        m = _LEAD.match(para.strip())
+        if m:
+            out.append((m.group(1).strip().rstrip("."), [para.strip()]))
+        else:
+            out[-1][1].append(para.strip())
+    return [(t, "\n\n".join(p for p in paras if p)) for t, paras in out if any(paras)]
 
 @dataclass
 class Bastion:

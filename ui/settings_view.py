@@ -81,6 +81,8 @@ class SettingsView(ctk.CTkFrame):
             value=not getattr(settings_manager.settings, 'link_suggest_monsters', True))
         self._link_disable_rules_var = ctk.BooleanVar(
             value=not getattr(settings_manager.settings, 'link_suggest_rules', False))
+        self._link_disable_bastions_var = ctk.BooleanVar(
+            value=not getattr(settings_manager.settings, 'link_suggest_bastions', False))
         self._link_autocomplete_var = ctk.BooleanVar(
             value=getattr(settings_manager.settings, 'link_autocomplete_names', True))
 
@@ -1038,6 +1040,11 @@ class SettingsView(ctk.CTkFrame):
             linking_content, "Disable linking suggestions for Rules (on by default: rules terms are everyday words)",
             self._link_disable_rules_var, self._on_setting_change, pady=(10, 0),
         )
+        self._create_toggle_row(
+            linking_content, "Disable linking suggestions for Bastion Facilities (on by default: their names are "
+                             "everyday words)",
+            self._link_disable_bastions_var, self._on_setting_change, pady=(10, 0),
+        )
 
         sep = ctk.CTkFrame(linking_content, fg_color=self.theme_manager.get_current_color('bg_tertiary'), height=1)
         sep.pack(fill="x", pady=(15, 12))
@@ -1288,6 +1295,7 @@ class SettingsView(ctk.CTkFrame):
             link_suggest_magic_items=not self._link_disable_magic_items_var.get(),
             link_suggest_monsters=not self._link_disable_monsters_var.get(),
             link_suggest_rules=not self._link_disable_rules_var.get(),
+            link_suggest_bastions=not self._link_disable_bastions_var.get(),
             link_autocomplete_names=self._link_autocomplete_var.get(),
             show_spell_only_summons=self._show_spell_only_summons_var.get(),
         )
@@ -1437,6 +1445,7 @@ class SettingsView(ctk.CTkFrame):
         self._link_disable_magic_items_var.set(not getattr(settings, 'link_suggest_magic_items', True))
         self._link_disable_monsters_var.set(not getattr(settings, 'link_suggest_monsters', True))
         self._link_disable_rules_var.set(not getattr(settings, 'link_suggest_rules', False))
+        self._link_disable_bastions_var.set(not getattr(settings, 'link_suggest_bastions', False))
         self._show_spell_only_summons_var.set(getattr(settings, 'show_spell_only_summons', False))
         self._link_autocomplete_var.set(getattr(settings, 'link_autocomplete_names', True))
 
