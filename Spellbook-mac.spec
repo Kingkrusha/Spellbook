@@ -63,11 +63,12 @@ a = Analysis(
         ('lan/web', 'lan/web'),          # the page browser players open (lan/web.py)
         ('Spellbook Icon.png', '.'),
     ] + [
-        (f, '.') for f in ('magic_items.json', 'monsters.json', 'rules.json', 'random_tables.json', 'legacy_2014.json')
+        (f, '.') for f in ('magic_items.json', 'monsters.json', 'rules.json', 'random_tables.json', 'legacy_2014.json', 'bastions.json')
         if os.path.exists(os.path.join(SPECPATH, f))
     ],
     hiddenimports=['tools', 'tools.update_spell_descriptions', 'tools.spell_data', 'tools.stat_block_data',
-                      'rules', 'ui.rules_view', 'ui.rule_text', 'ui.music_view', '_miniaudio']
+                      'rules', 'ui.rules_view', 'ui.rule_text', 'ui.music_view', '_miniaudio',
+                      'bastion', 'ui.bastions_view']
                   + _LAN_IMPORTS,
     hookspath=[],
     hooksconfig={},

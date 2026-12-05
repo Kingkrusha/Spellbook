@@ -162,6 +162,10 @@ def _block_for(entry) -> Block:
         return Block(name, f"{entry.parent_class} Subclass", [], body.strip())
     if kind == "RulePage":
         return Block(name, entry.category, [], entry.description)
+    if kind == "Bastion":
+        stats = [("Prerequisite", entry.prerequisite), ("Space", entry.space), ("Hirelings", entry.hirelings),
+                 ("Order", entry.order)]
+        return Block(name, f"Level {entry.level} Bastion Facility", stats, entry.description)
     # anything else with a name and a description
     return Block(name, "", [], getattr(entry, "description", ""))
 

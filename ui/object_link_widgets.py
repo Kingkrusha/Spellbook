@@ -56,6 +56,14 @@ def set_rule_opener(opener: Optional[Callable[[str], None]]):
     _rule_opener = opener
 
 
+def open_rule(name: str) -> bool:
+    """Open a rules page (``Page`` or ``Page#Section``) the way "Open in Rules" does. False if nothing can."""
+    if _rule_opener is None:
+        return False
+    _rule_opener(name)
+    return True
+
+
 def open_link_popup(parent, category: str, name: str):
     """Open the right popup for an existing (category, name) link, or warn if
     the target can no longer be found (renamed/deleted since the link was made)."""

@@ -32,6 +32,10 @@ The end.
 """
 
 
+# the 67 Free Basic Rules pages and the Bastions page (the Bastions collection's View Rules opens it)
+BOOK_PAGES = 68
+
+
 def pump(root, seconds=0.3):
     end = time.time() + seconds
     while time.time() < end:
@@ -215,7 +219,7 @@ def search(view, tk_root, text):
 
 
 def test_the_page_lists_the_whole_book(view):
-    assert len(view.list_panel._items) == 67
+    assert len(view.list_panel._items) == BOOK_PAGES
     assert view.list_panel.get_selected() is None
     assert view.edit_btn.cget("state") == "disabled" and view.delete_btn.cget("state") == "disabled"
 
@@ -239,7 +243,7 @@ def test_searching_stunned_opens_the_conditions_page_at_stunned(view, tk_root):
 def test_clearing_the_search_keeps_the_page_open_without_highlights(view, tk_root):
     search(view, tk_root, "stunned")
     search(view, tk_root, "")
-    assert len(view.list_panel._items) == 67
+    assert len(view.list_panel._items) == BOOK_PAGES
     assert view.list_panel.get_selected().name == "Conditions"
     assert view.detail_panel.text_view.hit_count == 0
 
@@ -273,7 +277,7 @@ def test_titles_only_and_filters(view, tk_root):
     assert all("Traps" in i.tags for i in view.list_panel._items)
     view._clear_filters()
     pump(tk_root, 0.3)
-    assert len(view.list_panel._items) == 67
+    assert len(view.list_panel._items) == BOOK_PAGES
     view.official_var.set("Homebrew Only")
     view._apply_filters_now()
     assert view.list_panel._items == []
@@ -357,7 +361,7 @@ def test_adding_editing_and_deleting_your_own_page(view, tk_root, monkeypatch):
         view._on_delete()
         pump(tk_root, 0.5)
         assert R.get_rules_manager().get_page("Table Rule") is None
-        assert len(view.list_panel._items) == 67
+        assert len(view.list_panel._items) == BOOK_PAGES
     finally:
         R.get_rules_manager().delete_page("Table Rule")
 
