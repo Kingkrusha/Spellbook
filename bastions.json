@@ -1,0 +1,644 @@
+{
+  "bastions": [
+    {
+      "name": "Arcane Study",
+      "level": 5,
+      "prerequisite": "Ability to use an Arcane Focus or tool as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "An Arcane Study is a place of quiet research that contains one or more desks and bookshelves.\n\n**Arcane Study Charm.** After spending a Long Rest in your Bastion, you gain a magical Charm (see \"Supernatural Gifts\") that lasts for 7 days or until you use it. The Charm allows you to cast Identify without expending a spell slot or using Material components. You can't gain this Charm again while you still have it.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Arcane Focus.** You commission the facility's hireling to craft an Arcane Focus. The work takes 7 days and costs no money. The Arcane Focus remains in your Bastion until you claim it.\n\n**Craft: Book.** You commission the facility's hireling to craft a blank book. The work takes 7 days and costs you 10 GP. The book remains in your Bastion until you claim it.\n\n**Craft: Magic Item (Arcana).** If you are level 9+, you can commission the facility's hireling to craft a Common or an Uncommon magic item chosen by you from the Arcana tables in chapter 7. The facility has the tool required to craft the item, and the hireling has proficiency with that tool as well as proficiency in the Arcana skill. See the \"Crafting Magic Items\" section in chapter 7 for the time and money that must be spent to craft the item. If the item allows its user to cast any spells from it, you must craft the item yourself (the facility's hireling can assist), and you must have all those spells prepared every day you spend crafting the item."
+    },
+    {
+      "name": "Archive",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Dungeon Master's Guide",
+      "description": "An Archive is a repository of valuable books, maps, and scrolls. It is usually attached to a Library behind a locked or secret door.\n\n**Research: Helpful Lore.** When you issue the Research order to this facility, you commission the facility's hireling to search the Archive for helpful lore. The work takes 7 days. The hireling gains knowledge as if they had cast the Legend Lore spell, then shares this knowledge with you the next time you speak with them.\n\n**Reference Book.** Your Archive contains one copy of a rare and valuable reference book, which gives you a benefit while you and the book are in your Bastion. You can choose one of the following options (your DM might make more options available):\n\n**Bigby's Handy Arcana Codex.** You have Advantage on any Intelligence (Arcana) check you make when you take the Study action to recall lore about spells, magic items, eldritch symbols, magical traditions, and planes of existence.\n\n**The Chronepsis Chronicles.** You have Advantage on any Intelligence (History) check you make when you take the Study action to recall lore about historical events, legendary people, ancient kingdoms, past disputes, wars, and lost civilizations.\n\n**Investigations of the Inquisitive.** You have Advantage on any Intelligence (Investigation) check you make when you take the Study action to make deductions based on clues or evidence or to recall lore about traps, ciphers, riddles, and gadgetry.\n\n**Material Musings on the Nature of the World.** You have Advantage on any Intelligence (Nature) check you make when you take the Study action to recall lore about terrain, plants, animals, and the weather.\n\n**The Old Faith and Other Religions.** You have Advantage on any Intelligence (Religion) check you make when you take the Study action to recall lore about deities, rites and prayers, hierarchies, holy symbols, and the practices of secret cults.\n\n**Enlarging the Facility.** You can enlarge your Archive to a Vast facility by spending 2,000 GP. If you do so, you gain two additional reference books chosen from the list above."
+    },
+    {
+      "name": "Armory",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Trade",
+      "source": "Dungeon Master's Guide",
+      "description": "An Armory contains mannequins for displaying armor, hooks for holding Shields, racks for storing weapons, and chests for holding ammunition.\n\n**Trade: Stock Armory.** When you issue the Trade order to this facility, you commission the facility's hireling to stock the Armory with armor, Shields, weapons, and ammunition. This equipment costs you 100 GP plus an extra 100 GP for each Bastion Defender in your Bastion. If your Bastion has a Smithy, the total cost is halved.\n\nWhile your Armory is stocked, your Bastion Defenders are harder to kill. When any event causes you to roll dice to determine if your Bastion loses one or more of its defenders (see \"Bastion Events\" at the end of this chapter), roll 1d8 in place of each d6 you would normally roll. When the event is over, the equipment in your Armory is expended regardless of how many Bastion Defenders you have or how many you lost, leaving your Armory depleted until you issue another Trade order to the facility and pay the cost to restock it."
+    },
+    {
+      "name": "Barrack",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Dungeon Master's Guide",
+      "description": "A Bastion can have more than one Barrack, each of which is furnished to serve as sleeping quarters for up to twelve Bastion Defenders.\n\n**Recruit: Bastion Defenders.** Each time you issue the Recruit order to this facility, up to four Bastion Defenders are recruited to your Bastion and assigned quarters in this Barrack. The recruitment costs no money. You can't issue the Recruit order to this facility if it's fully occupied.\n\nKeep track of the Bastion Defenders housed in each of your Barracks. If you lose Bastion Defenders, deduct them from your roster. Assign names and personalities to your Bastion Defenders as you see fit.\n\n**Enlarging the Facility.** You can enlarge your Barrack to a Vast facility by spending 2,000 GP. A Vast Barrack can accommodate up to twenty-five Bastion Defenders."
+    },
+    {
+      "name": "Demiplane",
+      "level": 17,
+      "prerequisite": "Ability to use an Arcane Focus or a tool as a Spellcasting Focus",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "A door up to 5 feet wide and 10 feet tall appears on a flat, solid surface in one of the other facilities in your Bastion. You choose the location. If you are in your Bastion during a Bastion turn, you can relocate this door to another facility in your Bastion.\n\nOnly you and your Bastion's hirelings can open the door, which leads to a Demiplane that takes the form of a stone room. The Demiplane exists in an extradimensional space and therefore isn't attached physically to other locations in your Bastion. Neither the Demiplane nor its door can be dispelled.\n\n**Empower: Arcane Resilience.** When you issue the Empower order to this facility, magical runes appear on the Demiplane's walls and last for 7 days. Until the runes disappear, you gain Temporary Hit Points equal to five times your level after spending an entire Long Rest in the Demiplane.\n\n**Fabrication.** While in the Demiplane, you can take a Magic action to create a nonmagical object of your choice from nothing, causing it to appear in an unoccupied space in the Demiplane. The object can be no bigger than 5 feet in any dimension; can't have a value over 5 GP; and must be made of wood, stone, clay, porcelain, glass, paper, nonprecious crystal, or nonprecious metal. You must finish a Long Rest before you can take this action again."
+    },
+    {
+      "name": "Gaming Hall",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Vast",
+      "hirelings": "4",
+      "order": "Trade",
+      "source": "Dungeon Master's Guide",
+      "description": "A Gaming Hall offers recreational activities like chess and games of darts, cards, or dice.\n\n**Trade: Gambling Hall.** When you issue the Trade order to this facility, the facility's hirelings turn the Gaming Hall into a gambling den for 7 days. At the end of the seventh day, roll 1d100 and consult the following table to determine your portion of the house's winnings.\n\n| 1d100 | Winnings |\n|---|---|\n| 01-50 | 1d6 x 10 GP |\n| 51-85 | 2d6 x 10 GP |\n| 86-95 | 4d6 x 10 GP |\n| 96-00 | 10d6 x 10 GP |"
+    },
+    {
+      "name": "Garden",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Harvest",
+      "source": "Dungeon Master's Guide",
+      "description": "A Bastion can have more than one Garden. Each time you add a Garden to your Bastion, choose its type from the options in the Garden Types table.\n\nWhile in your Bastion, you can instruct the facility's hireling to change the Garden from one type to another. This work takes 21 days, during which time no other activity can occur in this facility.\n\n**Harvest: Garden Growth.** When you issue the Harvest order to this facility, you commission the facility's hireling to collect items from the Garden as noted in the Garden Types table. The work takes 7 days and costs no money.\n\n**Enlarging the Facility.** You can enlarge your Garden to a Vast facility by spending 2,000 GP. A Vast Garden is equivalent to two Roomy Gardens and can include two of the same type of Garden or two different types. When you issue the Harvest order to a Vast Garden, each component garden produces its own harvest. A Vast Garden gains one additional hireling.\n\n| Garden Type | Description | Harvest |\n|---|---|---|\n| Decorative | Aesthetically pleasing garden full of flowers and topiaries. | Ten exquisite floral bouquets (worth 5 GP each), ten vials of Perfume, or ten Candles |\n| Food | Garden of delicious mushrooms or vegetables | 100 days worth of Rations |\n| Herb | Garden of rare herbs, some of which have medicinal uses | Herbs that are used to create either ten Healer's Kits or one Potion of Healing |\n| Poison | Garden stocked with plants and fungi from which poisons and antitoxin can be extracted | Plants that are used to create either two vials of Antitoxin or one vial of Basic Poison |"
+    },
+    {
+      "name": "Greenhouse",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Harvest",
+      "source": "Dungeon Master's Guide",
+      "description": "A Greenhouse is an enclosure where rare plants and fungi are nurtured in a controlled climate.\n\n**Fruit of Restoration.** One plant in your Greenhouse has three magical fruits growing on it. Any creature that eats one of these fruits gains the benefit of a Lesser Restoration spell. Fruits that aren't eaten within 24 hours of being picked lose their magic. The plant replaces all picked fruits daily at dawn, and it can't be transplanted without killing it.\n\n**Harvest Options.** When you issue the Harvest order to this facility, choose one of the following options:\n\n**Harvest: Healing Herbs.** You commission the facility's hireling to create a Potion of Healing (greater) made from healing herbs. The work takes 7 days and costs no money.\n\n**Harvest: Poison.** You commission the facility's hireling to extract one application of a poison from rare plants or fungi. Choose the type of poison from the following options: Assassin's Blood, Malice, Pale Tincture, or Truth Serum. See \"Poison\" in chapter 3 for each poison's effect. Once harvested, the poison can be contained in a vial. The work takes 7 days and costs no money."
+    },
+    {
+      "name": "Guildhall",
+      "level": 17,
+      "prerequisite": "Expertise in a skill",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Dungeon Master's Guide",
+      "description": "A Guildhall comes with a guild, for which you are the guild master. Choose the type of guild from the options in the Sample Guilds table, or work with your DM to create a new guild. The facility is a meeting room where members of your guild can discuss important matters in your presence.\n\nYour guild has roughly fifty members made up of skilled folk who live and work outside your Bastion, usually in nearby settlements.\n\n**Recruit: Guild Assignment.** Each time you issue the Recruit order to this facility, you commission the facility's hireling to recruit guild members to perform a special assignment. Each guild in the Sample Guilds table specifies the nature of that assignment. With your DM's permission and help, you can create new assignments for guild members to complete.\n\n| Guild | Symbol | Assignment |\n|---|---|---|\n| Adventurers' Guild | Lit torch | You send adventurers to track down a Beast that has a Challenge Rating of 2 or lower and is known to lair within 50 miles of your Bastion. The adventurers slay or capture the creature (your choice) in 1d6 + 1 days. If the creature is slain and your Bastion has a Trophy Room, you can add a trophy taken from the creature to that facility. If the creature is captured and your Bastion has a Menagerie, you can add the creature to that facility, provided the facility has space to house it. |\n| Bakers' Guild | Pastry | You assign bakers to create baked goods for a prestigious event that occurs within the next 7 days. You can receive payment in coin (500 GP) or in the form of a favor owed to you by the event's host, the details of which are left to you and the DM. |\n| Brewers' Guild | Foaming mug | You assign brewers to deliver fifty 40-gallon barrels of ale (worth 10 GP each) to your Bastion in 7 days. |\n| Masons' Guild | Stone mask | You assign masons to add a defensive wall to your Bastion at no cost. Alternatively, you can have the masons perform this work for another character's Bastion, provided their Bastion is within 1 mile of yours. Each 5-foot square of defensive wall takes 1 day to build instead of 10 (see \"Bastion Map\"). |\n| Shipbuilders' Guild | Crossed oars | You assign shipbuilders to build one of the vehicles in the Airborne and Waterborne Vehicles table of the Player's Handbook. You pay the full cost of the vehicle, and the work takes 1 day per 1,000 GP of the vehicle's cost (a Rowboat can be made in 1 day). |\n| Thieves' Guild | White key | You assign thieves to infiltrate a location within 50 miles of your Bastion and steal a nonmagical object from it. The object can be no bigger than 5 feet in any dimension and is delivered to your Bastion in 1d6 + 1 days. The DM may decide this activity leaves you at risk of retaliation from law enforcement or the victim. |"
+    },
+    {
+      "name": "Laboratory",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "A Laboratory contains storage space for alchemical supplies and workspaces for crafting various concoctions.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Alchemist's Supplies.** The facility's hireling crafts anything that can be made with Alchemist's Supplies using the rules in the Player's Handbook and chapter 7 of this book.\n\n**Craft: Poison.** You commission the facility's hireling to craft a vial containing one application of a poison. The poison must be one of the following: Burnt Othur Fumes, Essence of Ether, or Torpor. This work takes 7 days, and you must pay half the poison's cost. See \"Poison\" in chapter 3 for descriptions and costs of poisons."
+    },
+    {
+      "name": "Library",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Dungeon Master's Guide",
+      "description": "This Library contains a collection of books plus one or more desks and reading chairs.\n\n**Research: Topical Lore.** When you issue the Research order to this facility, you commission the facility's hireling to research a topic. The topic can be a legend, a known event or location, a person of significance, a type of creature, or a famous object. The work takes 7 days. When the research concludes, the hireling obtains up to three accurate pieces of information about the topic that were previously unknown to you and shares this knowledge with you the next time you speak with them. The DM determines what information you learn."
+    },
+    {
+      "name": "Meditation Chamber",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "A Meditation Chamber is a relaxing space that helps align one's mind, body, and spirit.\n\n**Empower: Inner Peace.** When you issue the Empower order to this facility, your Bastion's hirelings can use the Meditation Chamber to gain a measure of inner peace. The next time you roll for a Bastion event, you can roll twice and choose either result.\n\n**Fortify Self.** You can meditate in this facility over a period of 7 days. If you leave the Bastion during this time, you gain no benefit. Otherwise, at the end of the seventh day, you gain Advantage on two kinds of saving throws for the next 7 days, determined randomly by rolling on the table below. Reroll if you get a duplicate result.\n\n| 1d6 | Saving Throw |\n|---|---|\n| 1 | Strength |\n| 2 | Dexterity |\n| 3 | Constitution |\n| 4 | Intelligence |\n| 5 | Wisdom |\n| 6 | Charisma |"
+    },
+    {
+      "name": "Menagerie",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Vast",
+      "hirelings": "2",
+      "order": "Recruit",
+      "source": "Dungeon Master's Guide",
+      "description": "A Menagerie has enclosures big enough to contain up to four Large creatures. Four Small or Medium creatures can occupy the same space as one Large creature there.\n\n**Recruit: Creature.** When you issue the Recruit order to this facility, you commission the facility's hirelings to add a creature from the Menagerie Creatures table to your Menagerie. The recruitment takes 7 days and costs you the amount listed in the table. The hirelings look after the creature.\n\nCreatures in your Menagerie count as Bastion Defenders. Deduct any you lose from your Bastion Defenders roster. You can choose not to count one or more of these creatures as Bastion Defenders, in which case they can't be called on to defend the Bastion. Instead, they act in accordance with their nature and use their stat blocks in the Monster Manual.\n\n| Creature | Size | Cost |\n|---|---|---|\n| Ape | Medium | 500 GP |\n| Black Bear | Medium | 500 GP |\n| Brown Bear | Large | 1,000 GP |\n| Constrictor Snake | Large | 250 GP |\n| Crocodile | Large | 500 GP |\n| Dire Wolf | Large | 1,000 GP |\n| Giant Vulture | Large | 1,000 GP |\n| Hyena | Medium | 50 GP |\n| Jackal | Small | 50 GP |\n| Lion | Large | 1,000 GP |\n| Owlbear | Large | 3,500 GP |\n| Panther | Medium | 250 GP |\n| Tiger | Large | 1,000 GP |\n\nWith the DM's consent, you can add different creatures than those shown in the Menagerie Creatures table to your Menagerie. The cost of a creature depends on its Challenge Rating, as shown on the Creature Costs by Challenge Rating table. Typically only Beasts and some Monstrosities can be kept in a Menagerie, though the DM might allow other creatures.\n\n| Challenge Rating | Cost |\n|---|---|\n| 0 or 1/8 | 50 GP |\n| 1/4 | 250 GP |\n| 1/2 | 500 GP |\n| 1 | 1,000 GP |\n| 2 | 2,000 GP |\n| 3 | 3,500 GP |"
+    },
+    {
+      "name": "Observatory",
+      "level": 13,
+      "prerequisite": "Ability to use a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "Situated atop your Bastion, your Observatory contains a telescope aimed at the night sky.\n\n**Observatory Charm.** You can use your Observatory to peer into the far corners of Wildspace and the Astral Plane. After spending a Long Rest in your Observatory, you gain a magical Charm (see \"Supernatural Gifts\" in chapter 3) that lasts for 7 days or until you use it. The Charm allows you to cast Contact Other Plane without expending a spell slot. You can't gain this Charm again while you still have it.\n\n**Empower: Eldritch Discovery.** When you issue the Empower order to this facility, you enable yourself or the facility's hireling to explore the eldritch mysteries of the stars for 7 consecutive nights. At the end of that time, roll a die. If the number rolled is even, nothing is gained. If the number rolled is odd, an unknown power bestows one of the following Charms on you or another creature of your choice that is on the same plane of existence as you: Charm of Darkvision, Charm of Heroism, or Charm of Vitality (all described in chapter 3)."
+    },
+    {
+      "name": "Pub",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Dungeon Master's Guide",
+      "description": "Folks come here to consume tasty beverages and socialize. Your Pub might be a bar, coffee shop, or tea room, and it might have a colorful name, such as the Rusty Flagon or the Dragon's Loft. The facility's hireling, who serves as the bartender, maintains a network of spies scattered throughout nearby communities. These spies are useful sources of information and frequent the Pub, often incognito.\n\n**Research: Information Gathering.** When you issue the Research order to this facility, you commission the Pub's bartender to gather information from spies who are aware of all important events happening within 10 miles of your Bastion over the next 7 days. During that time, these spies can divulge the location of any creature that is familiar to you, provided the creature is within 50 miles of your Bastion and not hidden by magic or confined to a location that the DM deems is beyond the spy network's ability to locate. If the spies learn the target's location, they also learn where that creature has been for the previous 7 days.\n\n**Pub Special.** The Pub has one magical beverage on tap, chosen from the options below:\n\n**Bigby's Burden.** Drinking a pint of this beverage grants you the \"enlarge\" effect of an Enlarge/Reduce spell that has a duration of 24 hours (no saving throw allowed).\n\n**Kiss of the Spider Queen.** Drinking a pint of this beverage grants you the effect of a Spider Climb spell that has a duration of 24 hours.\n\n**Moonlight Serenade.** Drinking a pint of this beverage gives you Darkvision out to 60 feet for 24 hours. If you already have Darkvision, its range is extended by 60 feet for the same duration.\n\n**Positive Reinforcement.** Drinking a pint of this beverage gives you Resistance to Necrotic damage for 24 hours.\n\n**Sterner Stuff.** For 24 hours after drinking a pint of this beverage, you automatically succeed on saving throws to avoid or end the Frightened condition.\n\nAt the start of a Bastion turn, you can switch to one of the other options. Your DM may create new options. A pint of this magical beverage loses its magic 24 hours after it's poured.\n\n**Enlarging the Facility.** You can enlarge your Pub to a Vast facility by spending 2,000 GP. If you do so, the Pub can have two magical beverages from the Pub Special list on tap at a time. A Vast Pub gains three additional hirelings, for a total of four. These new hirelings are servers. Assign names and personalities to them as you see fit."
+    },
+    {
+      "name": "Reliquary",
+      "level": 13,
+      "prerequisite": "Ability to use a Holy Symbol or Druidic Focus as a Spellcasting Focus",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Harvest",
+      "source": "Dungeon Master's Guide",
+      "description": "This vault holds sacred objects.\n\n**Reliquary Charm.** After spending a Long Rest in your Bastion, you gain a magical Charm (see \"Supernatural Gifts\") that lasts for 7 days or until you use it. The Charm allows you to cast Greater Restoration once without expending a spell slot or using Material components. You can't gain this Charm again while you still have it.\n\n**Harvest: Talisman.** When you issue the Harvest order to this facility, you commission its hireling to produce a specially prepared talisman for your use. The talisman usually takes the form of an amulet, a rune-carved box, or a statuette, but it can be any Tiny, nonmagical object that has religious significance. The work takes 7 days and costs no money. You can use this talisman in place of one spell's Material components, provided the components have a cost of 1,000 GP or less. If the spell normally consumes its components, the talisman isn't consumed. After the talisman has been used in this way, it can't be used again until you return it to your Reliquary and use another Harvest order to prepare it."
+    },
+    {
+      "name": "Sacristy",
+      "level": 9,
+      "prerequisite": "Ability to use a Holy Symbol or Druidic Focus as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "A Sacristy serves as a preparation and storage room for the sacred items and religious vestments.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Holy Water.** You commission the facility's hireling to craft a flask of Holy Water. The work takes 7 days and costs no money. You can spend GP during the creation process to increase the potency of the Holy Water. For every 100 GP you spend, up to a maximum of 500 GP, the damage dealt by the Holy Water increases by 1d8.\n\n**Craft: Magic Item (Relic).** You commission the facility's hireling to craft a Common or an Uncommon magic item chosen by you from the Relics tables in chapter 7. The facility has the tool required to craft the item, and the hireling has proficiency with that tool as well as proficiency in the Arcana skill. See the \"Crafting Magic Items\" section in chapter 7 for the time and money that must be spent to craft the item. If the item allows its user to cast any spells from it, you must craft the item yourself (the facility's hireling can assist), and you must have all those spells prepared every day you spend crafting the item.\n\n**Spell Refreshment.** Having a Sacristy allows you to regain one expended spell slot of level 5 or lower after spending an entire Short Rest in your Bastion. You can't gain this benefit again until you finish a Long Rest."
+    },
+    {
+      "name": "Sanctuary",
+      "level": 5,
+      "prerequisite": "Ability to use a Holy Symbol or Druidic Focus as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "Icons of your religion are displayed in this facility, which includes a quiet place for worship.\n\n**Sanctuary Charm.** After spending a Long Rest in your Bastion, you gain a magical Charm (see \"Supernatural Gifts\" in chapter 3) that lasts for 7 days or until you use it. The Charm allows you to cast Healing Word once without expending a spell slot. You can't gain this Charm again while you still have it.\n\n**Craft: Sacred Focus.** When you issue the Craft order to this facility, you commission the facility's hireling to craft a Druidic Focus (wooden staff) or a Holy Symbol. The work takes 7 days and costs no money. The item remains in your Bastion until you claim it."
+    },
+    {
+      "name": "Sanctum",
+      "level": 17,
+      "prerequisite": "Ability to use a Holy Symbol or Druidic Focus as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "4",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "A Sanctum is a place of solace and healing.\n\n**Sanctum Charm.** After spending a Long Rest in your Bastion, you gain a magical Charm (see \"Supernatural Gifts\" in chapter 3) that lasts for 7 days or until you use it. The Charm allows you to cast Heal once without expending a spell slot. You can't gain this Charm again while you still have it.\n\n**Empower: Fortifying Rites.** When you issue the Empower order to this facility, you inspire its hirelings to perform daily rites that benefit you or another character you name. The beneficiary doesn't need to be in the Bastion when the rites are performed to gain their benefit. Each time the beneficiary finishes a Long Rest, they gain Temporary Hit Points equal to your level. This effect lasts for 7 days.\n\n**Sanctum Recall.** While the Sanctum exists, you always have the Word of Recall spell prepared. When you cast Word of Recall, you can make your Sanctum the destination of the spell instead of another place you have previously designated. In addition, one creature of your choice that arrives in the Sanctum via this spell gains the benefit of a Heal spell."
+    },
+    {
+      "name": "Scriptorium",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "A Scriptorium contains desks and writing supplies.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Book Replica.** You commission the facility's hireling to make a copy of a nonmagical Book. Doing so requires a blank book. The work takes 7 days.\n\n**Craft: Spell Scroll.** You commission the facility's hireling to scribe a Spell Scroll containing one Cleric or Wizard spell of level 3 or lower. The facility has the necessary Calligrapher's Supplies, and the hireling meets all the prerequisites needed to scribe the scroll. The \"Crafting Equipment\" section in the Player's Handbook specifies the time needed to scribe the scroll and the cost of the scroll, which you must pay.\n\n**Craft: Paperwork.** You commission the facility's hireling to create up to fifty copies of a broadsheet, a pamphlet, or another loose-leaf paper product. The work takes 7 days and costs you 1 GP per copy. At no additional cost in time or money, the facility's hireling can distribute the paperwork to one or more locations within 50 miles of your Bastion."
+    },
+    {
+      "name": "Smithy",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "2",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "This Smithy contains a forge, an anvil, and other tools needed to craft weapons, armor, and other equipment.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Smith's Tools.** The facility's hirelings craft anything that can be made with Smith's Tools, using the rules in the Player's Handbook.\n\n**Craft: Magic Item (Armament).** If you are level 9+, can you commission the facility's hirelings to craft a Common or an Uncommon magic item chosen by you from the Armaments tables in chapter 7. The facility has the tool required to craft the item, and the hirelings have proficiency with that tool as well as proficiency in the Arcana skill. See the \"Crafting Magic Items\" section in chapter 7 for the time and money that must be spent to craft the item. If the item allows its user to cast any spells from it, you must craft the item yourself (the facility's hirelings can assist), and you must have all those spells prepared every day you spend crafting the item."
+    },
+    {
+      "name": "Stable",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Trade",
+      "source": "Dungeon Master's Guide",
+      "description": "A Bastion can have more than one Stable. Each Stable you add to your Bastion comes with one Riding Horse or Camel and two Ponies or Mules; see the Player's Handbook or the Monster Manual for these creatures' stat blocks. The facility is big enough to house three Large animals. Two Medium creatures occupy the same amount of space as one Large creature there. The facility's hireling looks after these creatures.\n\nAfter a Beast that can serve as a mount spends at least 14 days in this facility, all Wisdom (Animal Handling) checks made with respect to it have Advantage.\n\n**Trade: Animals.** When you issue the Trade order to this facility, you commission the facility's hireling to buy or sell one or more mounts at normal cost, keeping the ones you buy in your Stable. The work takes 7 days, and the DM decides what types of animals are available for purchase - horses, ponies, and mules being the most common. The Mounts and Other Animals table in the Player's Handbook gives standard prices for various mounts. You bear the total cost of any purchases.\n\nWhen you sell a mount from your Stable, the buyer pays you 20 percent more than the standard price; this profit increases to 50 percent when you reach level 13 and 100 percent when you reach level 17.\n\n**Enlarging the Facility.** You can enlarge your Stable to a Vast facility by spending 2,000 GP. If you do so, the Stable is large enough to house six Large animals."
+    },
+    {
+      "name": "Storehouse",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Trade",
+      "source": "Dungeon Master's Guide",
+      "description": "A Storehouse is a cool, dark space meant to contain trade goods objects from the Trade Goods table in chapter 7 and from chapter 6 of the Player's Handbook.\n\n**Trade: Goods.** When you issue the Trade order to this facility, its hireling spends the next 7 days procuring nonmagical items that have a total value of 500 GP or less and stores them in the Storehouse, or the hireling uses those 7 days to sell goods in the Storehouse. You bear the total cost of any purchases, and the maximum value of the items purchased increases to 2,000 GP when you reach level 9 and 5,000 GP when you reach level 13.\n\nWhen you sell goods from your Storehouse, the buyer pays you 10 percent more than the standard price; this profit increases to 20 percent when you reach level 9, 50 percent when you reach level 13, and 100 percent when you reach level 17."
+    },
+    {
+      "name": "Teleportation Circle",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Dungeon Master's Guide",
+      "description": "Inscribed on the floor of this room is a permanent teleportation circle created by the Teleportation Circle spell.\n\n**Recruit: Spellcaster.** Each time you issue the Recruit order to this facility, its hireling extends an invitation to a Friendly NPC spellcaster. Roll any die. If the number rolled is odd, the invitee declines the invitation, and you gain no benefit from having issued the order. If the number rolled is even, the invitee accepts the invitation and arrives in your Bastion via your Teleportation Circle.\n\nWhile you are in your Bastion, you can ask the spellcaster to cast one Wizard spell of level 4 or lower; if you are level 17+, the spell's maximum level increases to 8. The spellcaster is assumed to have the spell prepared. If the spell has one or more Material components that cost money, you must pay for them before the spell can be cast.\n\nThe spellcaster stays for 14 days or until they cast a spell for you. The spellcaster won't defend your Bastion and departs immediately if the Bastion is attacked (see \"Bastion Events\" at the end of the chapter)."
+    },
+    {
+      "name": "Theater",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Vast",
+      "hirelings": "4",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "The Theater contains a stage, a backstage area where props and sets are kept, and a seating area for a small audience.\n\n**Empower: Theatrical Event.** When you issue the Empower order to this facility, its hirelings begin work on a theatrical production or concert. Rehearsals and other preparations take 14 days, followed by at least 7 days of performances. The performances can continue indefinitely until a new production gets underway.\n\nYou or another character can contribute to a production in the following ways:\n\n**Composer/Writer.** A character can compose music or write a script for a concert or production that hasn't started rehearsals yet. This effort takes 14 days.\n\n**Conductor/Director.** A character who remains in the Bastion for the entirety of the production can serve as the concert's conductor or the production's director.\n\n**Performer.** A character who remains in the Bastion for the entirety of the rehearsal period can be a star performer in one or more of the performances; one of the Theater's hirelings can serve as an understudy for additional performances.\n\nAt the end of a rehearsal period, each character who contributed to the concert or production can make a DC 15 Charisma (Performance) check. If more of these checks succeed than fail, you and any other character who contributed to the concert or production each gain a Theater die, a d6. This die changes to a d8 when you reach level 13 and a d10 when you reach level 17. At any point after the rehearsals end, a character can expend their Theater die to roll it and add the number rolled to one D20 Test they make, immediately after rolling the d20. If a character hasn't expended their Theater die before gaining another, their first die is lost."
+    },
+    {
+      "name": "Training Area",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Vast",
+      "hirelings": "4",
+      "order": "Empower",
+      "source": "Dungeon Master's Guide",
+      "description": "A Bastion can have more than one Training Area. A Training Area might be an open courtyard, a gymnasium, a music or dance hall, or a cleverly built gauntlet of traps and hazards. It might contain inanimate targets (for weapon practice), padded mats, and other equipment. One of the facility's hirelings is an expert trainer; the others serve as training partners.\n\nWhen a Training Area becomes part of your Bastion, choose one trainer from the Expert Trainers table. On each Bastion turn, you can replace that trainer with another one from the table.\n\n| Trainer Type | Empower Effect |\n|---|---|\n| Battle Expert | When you take damage from an attack made with an Unarmed Strike or a weapon, you can take a Reaction to reduce this damage by 1d4. |\n| Skills Expert | You gain proficiency in one of the following skills of your choice: Acrobatics, Athletics, Performance, Sleight of Hand, or Stealth. |\n| Tools Expert | You gain proficiency with one tool of your choice. |\n| Unarmed Combat Expert | When you hit with your Unarmed Strike and deal damage, the attack deals an extra 1d4 Bludgeoning damage. |\n| Weapon Expert | Choose a kind of Simple or Martial weapon, such as Spear or Longbow. If you aren't proficient with the weapon, you gain proficiency with it. If you already have proficiency with the weapon, you can use its mastery property. |\n\n**Empower: Training.** When you issue the Empower order to this facility, the facility's hirelings conduct training exercises for the next 7 days. Any character who trains here for at least 8 hours on each of those days gains a benefit at the end of the training period. The benefit depends on which trainer is present in the facility, as noted in the Expert Trainers table. The benefit lasts for 7 days."
+    },
+    {
+      "name": "Trophy Room",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Dungeon Master's Guide",
+      "description": "This room houses a collection of mementos, such as weapons from old battles, the mounted heads of slain creatures, trinkets plucked from dungeons and ruins, and trophies passed down from ancestors.\n\n**Research Options.** When you issue the Research order to this facility, choose one of the following options:\n\n**Research: Lore.** You commission the facility's hireling to research a topic of your choice. The topic can be a legend, any kind of creature, or a famous object. The topic need not be directly related to items on display in the room, as the trophies provide clues to research a wide variety of other subjects. The work takes 7 days. When the research concludes, the hireling obtains up to three accurate pieces of information about the topic that were previously unknown to you and shares this knowledge with you the next time you speak with them. The DM determines what information is learned.\n\n**Research: Trinket Trophy.** You commission the facility's hireling to search for a trinket that might be of use to you. The work takes 7 days. When the research concludes, roll any die. If the number rolled is odd, the hireling finds nothing useful. If the number rolled is even, the hireling finds a magic item. Roll on the Implements - Common table in chapter 7 to determine what it is."
+    },
+    {
+      "name": "War Room",
+      "level": 17,
+      "prerequisite": "Fighting Style feature or Unarmored Defense feature",
+      "space": "Vast",
+      "hirelings": "2+",
+      "order": "Recruit",
+      "source": "Dungeon Master's Guide",
+      "description": "The War Room is where you plan military actions in consultation with an inner circle of loyal lieutenants, each one a battle-hardened Veteran Warrior (see the Monster Manual) whose alignment matches yours. You start with two lieutenants but can add more, as described below. If your Bastion lacks facilities to house your lieutenants, they secure accommodations in the inn or settlement closest to your Bastion. Lieutenants are hirelings, not Bastion Defenders; however, if your Bastion is attacked (see \"Bastion Events\" at the end of this chapter), each lieutenant housed in your Bastion reduces by 1 the number of dice you roll to determine how many Bastion Defenders are lost in the attack.\n\nThe War Room contains war memorabilia plus a large table surrounded by enough chairs for you and your lieutenants.\n\n**Recruit Options.** When you issue the Recruit order to this facility, choose one of the following options:\n\n**Recruit: Lieutenant.** You gain one new lieutenant. You can have up to ten lieutenants at any time. Assign names and personalities to them as you see fit.\n\n**Recruit: Soldiers.** You commission one or more of your lieutenants to assemble a small army. Each lieutenant can muster one hundred Guards (see the Monster Manual) in 7 days to fight for your cause. Reduce that number to twenty if you want them to be mounted on Riding Horses (see the Monster Manual). It costs you 1 GP per day to feed each guard and each horse in your army. Wherever the army goes, it must be led by you or at least one of your lieutenants, or else it disbands immediately. The army also disbands if it goes 1 day without being fed. Otherwise, the army remains until it is destroyed or you command it to disband. You can't issue this Recruit order again until your current army disbands or is destroyed."
+    },
+    {
+      "name": "Workshop",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "3",
+      "order": "Craft",
+      "source": "Dungeon Master's Guide",
+      "description": "This Workshop is a creative space where useful items can be crafted.\n\n**Artisan's Tools.** The Workshop comes equipped with six different kinds of Artisan's Tools, chosen from the following list:\n\n• Carpenter's Tools\n• Cobbler's Tools\n• Glassblower's Tools\n• Jeweler's Tools\n• Leatherworker's Tools\n• Mason's Tools\n• Painter's Tools\n• Potter's Tools\n• Tinker's Tools\n• Weaver's Tools\n• Woodcarver's Tools\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Adventuring Gear.** The facility's hirelings craft anything that can be made with the tools you chose when you added the Workshop to your Bastion (see above), using the rules in the Player's Handbook.\n\n**Craft: Magic Item (Implement).** If you are level 9+, you can commission the facility's hirelings to craft a Common or an Uncommon magic item chosen by you from the Implements tables in chapter 7. The facility has the tool required to craft the item, and the hirelings have proficiency with that tool as well as proficiency in the Arcana skill. See the \"Crafting Magic Items\" section in chapter 7 for the time and money that must be spent to craft the item. If the item allows its user to cast any spells from it, you must craft the item yourself (the facility's hirelings can assist), and you must have all those spells prepared every day you spend crafting the item.\n\n**Source of Inspiration.** After spending an entire Short Rest in your Workshop, you gain Heroic Inspiration. You can't gain this benefit again until you finish a Long Rest.\n\n**Enlarging the Facility.** You can enlarge your Workshop to a Vast facility by spending 2,000 GP. If you do so, the Workshop gains two additional hirelings and three additional Artisan's Tools (chosen from the list above)."
+    },
+    {
+      "name": "Amethyst Dragon Den",
+      "level": 5,
+      "prerequisite": "Membership in the Purple Dragon Knights",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "This den for an amethyst dragon is an enclosed open chamber with a pool, and one of its entrances is underwater. The facility's hireling maintains the den and helps any visiting amethyst dragons feel comfortable.\n\n**Empower: Psionic Defenses.** When you issue the Empower order to this facility, latent draconic power fills the facility, allowing you to train in psionic combat. This training takes 8 hours per day for 7 days, after which you gain Resistance to Psychic damage. This benefit lasts for 7 days."
+    },
+    {
+      "name": "Cult of the Dragon Archive",
+      "level": 13,
+      "prerequisite": "Membership in the Cult of the Dragon",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "A Cult of the Dragon Archive contains extensive records on specific topics, including dragons.\n\n**Research: Helpful Lore.** When you issue the Research order to this facility, you commission the facility's hireling to search the archive for lore. The work takes 7 days. The hireling gains knowledge as if they had cast the Legend Lore spell, then shares this knowledge with you the next time you speak with them.\n\n**Reference Books.** Your Cult of the Dragon Archive contains a collection of draconic lore. You have Advantage on Intelligence (Nature or Religion) checks you make in your Bastion when you take the Study action to recall lore about Dragons, Tiamat, or the Cult of the Dragon.\n\n**Enlarging the Facility.** You can enlarge your Cult of the Dragon Archive to a Vast facility by spending 2,000 GP. If you do so, you gain two reference books chosen from those listed in the Archive entry in chapter 8 of the Dungeon Master's Guide."
+    },
+    {
+      "name": "Emerald Enclave Grove",
+      "level": 9,
+      "prerequisite": "Membership in the Emerald Enclave",
+      "space": "Vast",
+      "hirelings": "2",
+      "order": "Recruit",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "Veteran agents of the Emerald Enclave create safe havens with trees, grass, and flowing water, where magical creatures that embody the power of nature live in peace and safety. The Emerald Enclave Grove can house one Huge creature or two Large creatures; four Small or Medium creatures or eight Tiny creatures can occupy the same space as one Large creature there.\n\n**Recruit: Creature of Nature.** When you issue the Recruit order to this facility, you invite a creature from the Emerald Enclave Grove Creatures table to your Emerald Enclave Grove. Roll any die. If the number rolled is odd, the creature doesn't accept your invitation and you gain no benefit from having issued the order. If the number rolled is even, a creature accepts your invitation and moves into your Emerald Enclave Grove after 7 days. Your hirelings care for the creature and perform upkeep in the facility.\n\nCreatures in your Emerald Enclave Grove count as Bastion Defenders. Deduct any you lose from your Bastion Defenders roster. You can choose not to count one or more of these creatures as Bastion Defenders, in which case they can't be called on to defend the Bastion. Instead, they act in accordance with their nature and use their stat blocks in the Monster Manual.\n\n| Creature | Size |\n|---|---|\n| Awakened Shrub | Small |\n| Awakened Tree | Huge |\n| Blink Dog | Medium |\n| Centaur Trooper | Large |\n| Dryad | Medium |\n| Myconid Adult | Medium |\n| Myconid Sprout | Small |\n| Pixie | Tiny |\n| Satyr | Medium |\n| Sprite | Tiny |\n| Treant | Large |\n| Unicorn | Large |"
+    },
+    {
+      "name": "Harper Hideout",
+      "level": 5,
+      "prerequisite": "Membership in the Harpers",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "You have a safe house hidden near your Bastion and connected to it by a tunnel no more than a quarter mile in length. Your hireling maintains the hideout, using a cover identity that doesn't link them to your Bastion. You can change the location of your Harper Hideout each time you gain a level.\n\n**Hideout Defenses.** Your Harper Hideout is constantly protected by the Alarm spell. At level 9, your Harper Hideout can be connected to your Bastion by a magic doorway instead of a tunnel; anyone passing through the door from the Harper Hideout emerges from a specific door in your Bastion or vice versa, and your Harper Hideout can be located anywhere within 100 miles of your Bastion. At level 13, the facility can be located anywhere in Faerûn. At level 17, the magic doorway works across planes, and the facility can be anywhere in the multiverse.\n\n**Empower: Harper Training.** When you issue the Empower order to this facility, the facility's hireling extends an invitation to another Harper agent nearby. Roll any die. If the number is odd, no Harper needs your facility and you gain no benefit from having issued the order. If the number rolled is even, a Friendly Harper takes up temporary residence in your hideout.\n\nThe Harper stays for 7 days. While at your Bastion, the Harper can share their knowledge. Any character who trains with the Harper here for at least 8 hours on each of those days gains proficiency in one of the following skills of their choice: Deception, Investigation, or Performance. This benefit lasts for 7 days.\n\nThe Harper won't defend your Bastion and departs immediately if the Bastion is attacked."
+    },
+    {
+      "name": "Lords' Alliance Noble Residence",
+      "level": 9,
+      "prerequisite": "Membership in the Lords' Alliance",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "You maintain a luxurious apartment fit for the ruler of a city such as Neverwinter, Waterdeep, or Baldur's Gate. Your hireling is a butler who tends to the resident's needs.\n\nAfter spending a Long Rest in your Noble Residence, you gain Heroic Inspiration.\n\n**Recruit: Visiting Noble.** When you issue the Recruit order to your Lords' Alliance Noble Residence, you forgo sleeping in it for 14 days and instead make it available to a noble from a settlement that is a member of the Lords' Alliance. Roll any die. If the number rolled is odd, no one accepts your invitation and you gain no benefit from having issued the order. If the number rolled is even, a noble from the settlement you chose accepts your invitation, arriving within 7 days and staying for another 7 days.\n\nThe visiting noble gossips about events and inhabitants in their home settlement, revealing to you the location of any creature familiar to you if that creature is within 50 miles of the settlement from which the noble has come, if that creature isn't hidden by magic, and if that creature isn't confined to a location that the DM deems beyond the noble's ability to know. If the noble knows the location of the individual, they also tell you where that creature was for the 7 days prior to the noble's departure for your Bastion.\n\nThe visiting noble won't defend your Bastion and departs immediately if the Bastion is attacked."
+    },
+    {
+      "name": "Order of the Gauntlet Tournament Field",
+      "level": 9,
+      "prerequisite": "Membership in the Order of the Gauntlet",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "The Order of the Gauntlet Tournament Field is a marked-off area for combat between two armed individuals. It includes room for spectators.\n\nYour hireling is a Knight whose alignment matches your own. If your Bastion lacks facilities to house this knight, the knight secures accommodations in the inn or settlement closest to the Bastion. This knight isn't a Bastion Defender, but if your Bastion is attacked, the knight reduces by 1 the number of dice you roll to determine how many Bastion Defenders are lost in the attack.\n\n**Empower: Hold Tournament.** When you issue the Empower order to this facility, you host a tournament at your Bastion. It takes 7 days for word of the tournament to spread to nearby settlements, and another 7 days for contestants to travel to your Bastion and participate in the tournament. You must spend 2,000 GP for prizes. At the conclusion of the tournament, your Renown Score with the Order of the Gauntlet increases by 1."
+    },
+    {
+      "name": "Red Wizard Necropolis",
+      "level": 5,
+      "prerequisite": "Membership in the Red Wizards, ability to use a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "Red Wizards defend their strongholds with Undead minions. A Red Wizard Necropolis can accommodate up to eight Bastion Defenders.\n\n**Recruit: Undead Defenders.** Each time you issue the Recruit action to this facility, up to four Undead Bastion Defenders are created and take shelter in the crypts and burial chambers of your Red Wizard Necropolis. You can't issue the Recruit order to this facility if it's fully occupied.\n\nKeep track of Undead Bastion Defenders you lose and deduct them from your Bastion Defenders roster. An Undead Bastion Defender returns to your Red Wizard Necropolis 14 days after being destroyed. Undead Bastion Defenders can't return from being killed if the facility is shut down or fully occupied."
+    },
+    {
+      "name": "Zhentarim Travel Station",
+      "level": 5,
+      "prerequisite": "Membership in the Zhentarim",
+      "space": "Vast",
+      "hirelings": "2",
+      "order": "Research",
+      "source": "Forgotten Realms - Heroes of Faerun",
+      "description": "The Zhentarim maintain stations to facilitate safe and swift long-distance travel on journeys (see chapter 2 of the Dungeon Master's Guide). Your travel station includes temporary stabling facilities for four Large creatures; two Medium creatures occupy the same space as one Large creature there. The facility's hirelings look after these creatures.\n\n**Long-Distance Travel Speed.** Finishing a Long Rest in your Bastion better prepares you for travel; your group's maximum travel pace increases by one step (from Slow to Normal or from Normal to Fast).\n\n**Research: Reconnaissance.** When you issue the Research order to this facility, you commission the Zhentarim Travel Station's hirelings to gather information that facilitates an upcoming journey. This work takes 7 days. For the duration of the journey, you have Advantage on Wisdom (Survival) checks to forage or navigate."
+    },
+    {
+      "name": "Artificer's Forge",
+      "level": 13,
+      "prerequisite": "Ability to use Artisan's Tools as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "2",
+      "order": "Craft",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "An Artificer's Forge includes two magewright hirelings who are skilled in creating magic items.\n\n**Crafting Assistants.** If you create a magic item in your Bastion using the rules in the Dungeon Master's Guide, one or both of this facility's hirelings can assist you, reducing the time required for the crafting.\n\n**Craft: Magic Item.** When you issue the Craft order to this facility, you commission the facility's hirelings to craft a Common or an Uncommon magic item chosen by you from the Dungeon Master's Guide. The facility has the tool required to craft the item, and the hirelings have proficiency with that tool as well as proficiency in the Arcana skill. The two hirelings assist each other, reducing the time required to craft the item. If the item allows its user to cast any spells from it, the hirelings have those spells prepared.\n\n**Charge Refreshment.** Whenever a magic item in your Bastion regains charges, it regains 1 extra expended charge."
+    },
+    {
+      "name": "Construct Forge",
+      "level": 17,
+      "prerequisite": "Ability to use Artisan's Tools as a Spellcasting Focus",
+      "space": "Vast",
+      "hirelings": "2",
+      "order": "Recruit",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Construct Forge is used to create Constructs.\n\n**Recruit: Construct.** When you issue the Recruit order to this facility, you commission the facility's hirelings to craft a Construct from the Forge Constructs table. The construction takes the time and costs you the amount listed in the table.\n\nConstructs made in this facility count as Bastion Defenders. Deduct any you lose from your Bastion Defenders roster. You can choose not to count one or more of these creatures as Bastion Defenders, in which case they can't be called on to defend the Bastion. Instead, they act in accordance with their nature and use their stat blocks in the Monster Manual.\n\n| Creature | Time | Cost |\n|---|---|---|\n| Animated Armor | 14 days | 1,000 GP |\n| Animated Broom | 7 days | 250 GP |\n| Animated Flying Sword | 7 days | 250 GP |\n| Animated Rug of Smothering | 21 days | 2,000 GP |\n| Helmed Horror | 42 days | 5,000 GP |\n| Scarecrow | 14 days | 1,000 GP |\n| Shield Guardian | 63 days | 25,000 GP |\n| Warforged Titan* | 250 days | 200,000 GP |\n\n*The Warforged Titan stat block appears in Eberron: Rising from the Last War. Creating new Warforged Titans is illegal under the terms of the Treaty of Korth, which ended the Last War. Violating that treaty risks reigniting open war across Khorvaire."
+    },
+    {
+      "name": "Dragonmark Outpost",
+      "level": 5,
+      "prerequisite": "Renown 10+ with any dragonmarked house",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Dragonmark Outpost is an area set aside for the use of your dragonmarked house. The hireling is a house agent and serves as a liaison between you and your superiors in the house.\n\nWhen you add this facility to your Bastion, your Renown Score with your house increases by 1.\n\n**Dragonmark Empowerment (Requires Any Dragonmark Feat).** When you finish a Long Rest in your Bastion, you gain one extra spell slot of level 2. You can use this spell slot to cast only a spell you have prepared because of a Dragonmark feat.\n\n**Empower: House Favor.** When you issue the Empower order to this facility, you instruct your hireling to call in a favor from your dragonmarked house. You can use any benefit of your house that your Renown Score affords you (as described in Eberron: Forge of the Artificer), and this favor doesn't count against the total number of favors available to you. Once you use this feature, you can't use it again until your Renown Score with your house increases."
+    },
+    {
+      "name": "Inquisitive's Agency",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "This facility is an office for an inquisitive agency - either the headquarters of an agency you control or a branch office for a larger agency (such as Information Acquisition or Karr'Aashta's Investigations, both of which are discussed in Eberron: Forge of the Artificer). Its one hireling is a secretary who maintains an extensive directory of useful contacts and helpful agents.\n\n**Research: Information Gathering.** When you issue the Research order to this facility, you commission the agency's secretary to gather information from contacts and agents regarding a specific individual you designate, assembling a comprehensive picture of that person's activities during the previous 7 days and over the course of the next 7 days, within 10 miles of your Bastion. Unless the DM deems that certain information is beyond these agents' ability to uncover, you learn the following information:\n\n• Where the person is and has been staying\n• What they've spent money on\n• Whom they've met with\n• Where they've shown identification papers to the authorities\n\nIf your Bastion is mobile, it takes time to establish this network of agents in a new place. When your Bastion is traveling, you can't issue the Research order to this facility. After it arrives at its destination, the first time you issue the Research order, this facility's hireling spends 7 days establishing a new network, after which you can use the Research order normally."
+    },
+    {
+      "name": "Kundarak Vault",
+      "level": 9,
+      "prerequisite": "Renown 15+ with House Kundarak",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Trade",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Kundarak Vault occupies space in your Bastion like any other special facility, but it is an extradimensional space that can be accessed from other places. As a Kundarak facility, it provides exceptionally secure storage for your trade goods and other treasures. Only you and your Bastion's hirelings can open the vault door.\n\n**Kundarak Access.** Because the vault is an extradimensional space, you (and only you) can access its contents from any Kundarak bank facility in the world. These banks are found in cities across Khorvaire (and also in Stormreach, in Xen'drik).\n\n**Trade: Goods.** When you issue the Trade order to this facility, its hireling spends the next 7 days procuring nonmagical items that have a total value of 2,000 GP or less and stores them in the Kundarak Vault, or the hireling uses those 7 days to sell goods in the Kundarak Vault. You bear the total cost of any purchases, and the maximum value of the items purchased increases to 5,000 GP when you reach level 13.\n\nWhen you sell goods from your Kundarak Vault, the buyer pays you 20 percent more than the standard price; this profit increases to 50 percent when you reach level 13 and 100 percent when you reach level 17."
+    },
+    {
+      "name": "Lyrandar Helm",
+      "level": 13,
+      "prerequisite": "Renown 25+ with House Lyrandar",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Lyrandar Helm allows a mobile Bastion built within an elemental airship or an elemental galleon to travel. This facility's hireling is a dragonmarked heir of House Lyrandar. On an elemental airship, the airship's Helm crew station is part of this facility (see chapter 7).\n\n**Empower: Travel.** When you issue the Empower order to this facility, you instruct its hireling to pilot the Bastion to a destination you specify. The Bastion travels at the vehicle's speed, 8 hours per day, for the duration of the Bastion turn. The Bastion stops early when it reaches the specified destination or if something happens to stop your travel.\n\nWhen you issue the Empower order to this facility, the DM rolls on the Bastion Events table as if you had issued the Maintain order to your Bastion."
+    },
+    {
+      "name": "Manifest Zone",
+      "level": 13,
+      "prerequisite": "Ability to use a Spellcasting Focus",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Bastion with a Manifest Zone is infused with the planar energy of one of Eberron's planes of existence. Choose the plane when you build this facility.\n\n**Empower: Manifest Charm.** When you issue the Empower order to this facility, the facility's hireling conducts magical rites for the next 7 days. At the end of that period, you gain a special Charm (see \"Supernatural Gifts\" in the Dungeon Master's Guide) called a Manifest Charm, which lasts until you use it. You don't need to be in the Bastion while the rites are performed to gain their benefit. The effects of the Charm depend on the facility's linked plane:\n\n• **Daanvi, the Perfect Order.** You can expend the Charm (no action required) to end the Blinded, Deafened, Paralyzed, or Poisoned condition on yourself.\n\n• **Dolurrh, the Realm of the Dead.** When you use a spell slot to cast a spell from the Necromancy school, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Fernia, the Sea of Fire.** When you use a spell slot to cast a spell that deals Fire damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Irian, the Eternal Dawn.** When you use a spell slot to cast a spell that restores Hit Points or deals Radiant damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Lamannia, the Twilight Forest.** When you use a spell slot to cast a spell that conjures or summons a Beast, an Elemental, or a Fey (including Conjure Animals, Conjure Elemental, Conjure Fey, Conjure Minor Elementals, Conjure Woodland Beings, Find Steed, Summon Beast, Summon Elemental, or Summon Fey), you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Mabar, the Endless Night.** When you use a spell slot to cast a spell that animates or summons an Undead (including Animate Dead, Create Undead, or Summon Undead), you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Risia, the Plain of Ice.** When you use a spell slot to cast a spell that deals Cold damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended.\n\n• **Shavarath, the Battleground.** When you score a Critical Hit, you can expend the Charm (no action required) to deal an extra 10 damage of one of the types dealt by the attack.\n\n• **Syrania, the Azure Sky.** You can expend the Charm as a Bonus Action to gain a Fly Speed equal to your Speed for 1 minute.\n\n• **Thelanis, the Faerie Court.** When you cast a spell from the Enchantment or Illusion school, you can expend the Charm (no action required) to give one target of the spell Disadvantage on its saving throw against the spell.\n\n• **Xoriat, the Realm of Delirium.** When you use a spell slot to cast a spell, you can expend the Charm (no action required) to roll on the Wild Magic Surge table in the Player's Handbook.\n\nIf your Bastion is mobile, its connection to the linked plane of existence is suspended while the Bastion moves, and you can't issue the Empower order to this facility while it is in transit. When the Bastion reaches a destination, you can issue the Empower order to establish a new planar connection, linking the Bastion either to the same plane of existence or to a different one you choose. Establishing the new connection takes 7 days, after which you can issue the Empower order normally."
+    },
+    {
+      "name": "Museum",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Museum contains relics and treasures brought back from expeditions you participated in or sponsored, carefully cataloged and displayed.\n\n**Research: Specialized Lore.** When you issue the Research order to this facility, you commission the hireling to study particular treasures in the museum. The work takes 7 days. The hireling gains knowledge regarding some question of ancient history as if they had cast the Legend Lore spell, then shares this knowledge with you the next time you speak with them.\n\n**Secrets of the Past.** Your Museum contains one treasure that gives you a magical Charm (see \"Supernatural Gifts\" in the Dungeon Master's Guide) when you spend 7 days studying it and then finish a Long Rest in your Bastion. The Charm lasts for 7 days or until you use it. You can't gain another Charm from this facility while you still have one. The effect of the Charm depends on the origin of the treasure in your Museum. You can choose one of the following options (your DM might make more options available or limit the existing options based on your past expeditions):\n\n• **Charm of Argonnessen.** While you have this Charm, you know Draconic. You can expend the Charm to cast Dragon's Breath (level 4 version), targeting yourself only.\n\n• **Charm of Ashtakala.** While you have this Charm, you know Abyssal and Infernal. You can expend the Charm to cast Ray of Sickness (level 4 version).\n\n• **Charm of Dhakaan.** While you have this Charm, you know the Goblin language. You can expend the Charm to cast Staggering Smite.\n\n• **Charm of Khyber**. While you have this Charm, you have Darkvision with a range of 120 feet. You can expend the Charm to gain Truesight with a range of 60 feet for 1 minute.\n\n• **Charm of Xen'drik.** While you have this Charm, you know the Giant language. As a Bonus Action, you can expend the Charm to change your Strength score to 25 for 1 hour.\n\n**Enlarging the Facility.** You can enlarge your Museum to a Vast facility by spending 2,000 GP. If you do so, the Museum can have two treasures with different origins. A Vast Museum gains two additional hirelings, for a total of three. Assign names and personalities to them as you see fit."
+    },
+    {
+      "name": "Navigator's Helm",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "A Navigator's Helm allows a mobile Bastion built within a mundane waterborne vehicle to travel.\n\n**Empower: Travel.** When you issue the Empower order to this facility, you instruct its hireling to pilot the Bastion to a destination you specify. The Bastion sails at the vehicle's speed, 8 hours per day, for the duration of the Bastion turn. The Bastion stops early when it reaches the specified destination or if something happens to stop your travel.\n\nWhen you issue the Empower order to this facility, the DM rolls on the Bastion Events table as if you had issued the Maintain order to your Bastion."
+    },
+    {
+      "name": "Orien Helm",
+      "level": 9,
+      "prerequisite": "Renown 15+ with House Orien",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Eberron - Forge of the Artificer",
+      "description": "An Orien Helm allows a mobile Bastion built within a Lightning Rail cart to travel. This facility's hireling is a dragonmarked heir of House Orien.\n\n**Empower: Travel.** When you issue the Empower order to this facility, you instruct its hireling to pilot the Bastion to a destination you specify. The Bastion travels at a rate of 30 miles per hour, 8 hours per day, along an existing route of conductor stones for the duration of the Bastion turn. The Bastion stops early when it reaches the specified destination or if something happens to stop your travel.\n\nWhen you issue the Empower order to this facility, the DM rolls on the Bastion Events table as if you had issued the Maintain order to your Bastion."
+    },
+    {
+      "name": "Ancient Altar",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "An Ancient Altar is a solemn chamber where you can make offerings to mysterious forces.\n\n**Empower: Purge Haunted Facility.** You commission your hireling to lead a ritual that takes 7 days, during which time you must remain in the Bastion. At the end of the ritual, you must offer a worthy sacrifice, which can be monetary (1,000 GP) or blood (the fresh corpse of at least one Large creature or four Medium creatures that aren't Constructs or Undead). If you make a blood sacrifice, roll on the Bastion Hauntings table. Once the ritual is complete, the sacrifice is destroyed. Choose a Haunted special facility in this Bastion or in a Bastion connected to this one; that facility is no longer Haunted.\n\n**Blasphemous Charm.** After spending a Long Rest in your Ancient Altar, you gain a magical Charm that lasts for 7 days or until you use it. You can use the Charm as a Magic action to cast Hunger of Hadar without requiring Material components. You can't gain this Charm again while you have it."
+    },
+    {
+      "name": "Cabinet of Curiosities",
+      "level": 9,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Trade",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "A Cabinet of Curiosities is a small salon, closet space, or antechamber where you can keep and catalog peculiar objects and fascinating oddities.\n\n**Trade: Acquire Curios.** When you issue the Trade order to this facility, you supply this facility's hireling with a certain amount of gold and commission them to purchase strange items from unusual sources. It takes 28 days for the hireling to return to the Bastion with one or more magic items for you. Your investment determines the rarity of these items, and the quantity of magic items depends on the number of Haunted special facilities in your Bastion at the time of the hireling's return, as shown on the Curio Investment and Curios Collected tables.\n\n| Investment | Item Rarity | Haunted Facilities | Magic Items Acquired | Cursed Item Chance (1d100) |\n|---|---|---|---|---|\n| 150 GP | Common | 0 | 1 | - |\n| 600 GP | Uncommon | 1-2 | 1-2 (flip a coin) | 01-10 |\n| 6,000 GP | Rare | 3-5 | 1d3 | 01-20 |\n| 60,000 GP | Very Rare | 6 | 1d4 | 01-25 |\n\nTo determine how many magic items your hireling brings back, count the Haunted special facilities in your Bastion, then roll the die indicated in the Magic Items Acquired column on the Curios Collected table. The DM rolls on the Cursed Item Chance (1d100) column to determine whether one of the magic items carries a curse. The DM chooses which item is cursed and establishes the nature of the curse.\n\nFor each magic item acquired, roll on a table in the \"Random Magic Items\" section in the Dungeon Master's Guide of the corresponding rarity to determine what the item is. (Select the treasure theme randomly.)"
+    },
+    {
+      "name": "Infirmary",
+      "level": 9,
+      "prerequisite": "Proficiency in the Medicine skill",
+      "space": "Roomy",
+      "hirelings": "2",
+      "order": "Craft",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "An Infirmary provides emergency healing and continual care to injured or sick Bastion occupants.\n\n**Craft Options.** When you issue the Craft order to this facility, choose one of the following options:\n\n**Craft: Antitoxin.** You commission the facility's hirelings to craft two vials of Antitoxin. The work takes 7 days and costs no money. You can spend 50 GP during the creation process to enhance one of the vials of Antitoxin, or 100 GP to enhance both. An enhanced Antitoxin ends the Poisoned condition on the creature that drinks it. An enhanced Antitoxin loses this enhancement after 28 days.\n\n**Craft: Enhanced Potion of Healing.** You commission this facility's hirelings to increase the potency of up to two Potions of Healing. You must provide the potions to be enhanced, and the process takes 14 days to complete. A Potion of Healing becomes a Potion of Healing (greater). When you reach level 13 you can provide up to two Potions of Healing (greater), each of which becomes a Potion of Healing (superior).\n\n**Triage.** When your Bastion is attacked and you roll a number of dice to determine how many Bastion Defenders are lost, you can reroll a number of those dice equal to the number of hirelings this facility has. You must use the new roll.\n\n**Enlarging the Facility.** You can enlarge your Infirmary to a Vast facility by spending 2,000 GP. If you do so, the Infirmary gains two hirelings, and the number of Antitoxins or Potions of Healing you can enhance at a time increases to four."
+    },
+    {
+      "name": "Lightning Generator",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "A Lightning Generator can transform atmospheric electricity to serve a variety of useful functions.\n\n**Charm of Electromancy.** After spending a Long Rest in your Lightning Generator, you take 8d6 Lightning damage and you gain a magical Charm that lasts for 7 days (see the Dungeon Master's Guide for rules on Charms). The Charm has 3 charges. You can expend 1 charge from the Charm to cast the Telekinesis spell. Once all its charges are expended, the Charm vanishes from you.\n\n**Revivification.** When you cast the spell Raise Dead and Resurrection while in this facility, the cost of that spell's Material components are reduced by 1,000 GP (minimum of 0).\n\n**Empower: Lightning Life.** The facility's hireling channels the Generator's energy to cast Animate Objects, targeting one Large or Huge object of your choice in the Bastion. The spell's duration is 7 days and doesn't require Concentration."
+    },
+    {
+      "name": "Liminal Space",
+      "level": 17,
+      "prerequisite": "None",
+      "space": "Vast",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "Your Bastion becomes connected to an unfathomable demiplane filled with vast, empty spaces and strange beings. This special facility doesn't take up space in your Bastion; instead, the entrance to this facility appears in the closets, crawlspaces, and shadows of your Bastion's other basic and special facilities. The hireling in charge of this facility protects the Bastion's inhabitants from stray entities that slip out from the demiplane. This facility always counts as Haunted.\n\n**Dark Bargains.** You can enter this facility and wander within for 7 days, consulting and bargaining with the strange entities there. If you leave the Bastion during this time, you gain no benefit. At the end of the seventh day, you gain a Dark Gift feat of your choice (see chapter 1). You can only have one feat from this benefit at a time; if you use this benefit when you already have a feat from it, the feat you gain at the end of the seven days replaces any feat previously gained from use of this facility.\n\n**Recruit: Stranger.** When you issue the Recruit order to this facility, you instruct the facility's hireling to conduct a ritual and petition an entity from the demiplane for aid. This ritual takes 7 days and costs 1,000 GP. At the ritual's end, roll any die. On an odd number, the summoned entity refuses your request and kills the hireling, and this facility can't be used until your next Bastion turn, at which point the hireling is replaced at no cost to you; on an even number, the summoned entity agrees to your request and takes up residence in your Liminal Space.\n\nWhile residing in your Liminal Space, an entity counts as a Bastion Defender, and if your Bastion is attacked, each entity in your Liminal Space reduces by 1 the number of dice you roll to determine how many Bastion Defenders are lost in the attack. You can choose not to count the entity as a Bastion Defender, in which case you can't call on it to defend the Bastion; instead, the entity acts according to its nature, using the Unspeakable Horror stat block (see chapter 5). You can have up to three entities in your Liminal Space at a time. Deduct any you lose from your Bastion Defenders roster."
+    },
+    {
+      "name": "Rookery",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Craft",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "A number of ravens equal to your character level roost in a Rookery. Whenever a creature enters the facility, the birds uncannily track its movement, an unfathomable intelligence behind their beady eyes.\n\n**Craft: Mist Talisman.** When you issue the Craft order to this facility, you can commission the hireling to send ravens to various contacts in a Domain of Dread you have either visited previously or heard about from a creature that has been within said domain. This work takes 21 days, during which time no other activity can occur within this facility.\n\nAt the end of this period, the hireling produces a Mist talisman linked to the chosen Domain of Dread.\n\n**Messenger Ravens.** Whenever you finish a Long Rest in your Bastion, you can send one raven bearing a written message of 25 words or fewer to a creature you have met or a creature described to you by someone who has met it. After receiving this message, the recipient can reply in a like manner, attaching their response to the raven. Regardless of whether or not the recipient responds, the raven returns to the rookery after 7 days have passed.\n\nYou can send a message via raven in this way across any distance, though the message recipient must be on the same plane of existence as your Bastion or in a demiplane linked to yours by the Mists of Ravenloft. A messenger raven delivers the message regardless of any magical wards or other interposing forces, including the Mists and closed borders of a Domain of Dread. If the raven is unable to deliver your message, it returns to your rookery after 7 days with your original message still attached."
+    },
+    {
+      "name": "Séance Parlor",
+      "level": 5,
+      "prerequisite": "None",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "The veil between the world of the living and the dead grows thin in a Séance Parlor.\n\n**Research: Fortune Telling.** When you issue the Research order to this facility, you commission its hireling to read your fortune by casting bones, interpreting tea leaves, performing a tarokka reading, or using some other means. After your fortune is read, you gain Heroic Inspiration. You can't gain this benefit again until you finish a Long Rest.\n\n**Speak with Dead.** After spending a Long Rest in your Séance Parlor, you can cast Speak with Dead immediately without expending a spell slot or needing Material components. When you cast it in this way, you can target any deceased creature whose name you know, as long as you have a piece of its remains (such as ashes or a bone) or an object that was important to the creature in life (such as a brooch or signature weapon). The target speaks through an implement in the Séance Room such as a crystal ball or spirit board."
+    },
+    {
+      "name": "Spirit Vault",
+      "level": 13,
+      "prerequisite": "None",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Ravenloft - The Horrors Within",
+      "description": "A Spirit Vault is magically warded to imprison and exorcise malevolent spirits and other supernatural forces. Haunted portraits, cursed relics, and other eerie curios line the shelves of this dark vault. This facility always counts as Haunted.\n\n**Esoteric Knowledge.** After spending a Long Rest in your Spirit Vault, you gain one of the following magical Charms:\n\n**Charm of Exorcism.** You can use the Charm as a Magic action to cast Dispel Evil and Good or Remove Curse without requiring Material components.\n\n**Charm of Malediction.** You can use the Charm as a Magic action to cast Hex (level 3 version) or Bestow Curse without requiring Material components.\n\nThe Charm lasts for 7 days or until you use it. Intelligence, Wisdom, or Charisma is your spellcasting ability for the Charm's spells (choose each time you gain this Charm).\n\n**Research: Ask the Occult.** When you issue the Research order to this facility, you or its hireling study the various relics and question the imprisoned entities within your Spirit Vault. This work takes 7 days. At the end of this time, roll 1d6. On a 1, the work is psychically taxing; if you did the research, you take 6d6 Psychic damage, and if the hireling did the research, they immediately die, and this facility can't be used again until your next Bastion turn. Otherwise, you or the hireling gain information as if you had successfully cast the Contact Other Plane spell. The hireling shares any information they learned with you the next time you speak."
+    },
+    {
+      "name": "Circus Tent",
+      "level": 9,
+      "prerequisite": "Membership in the Phantasmic Circus",
+      "space": "Vast",
+      "hirelings": "4",
+      "order": "Trade",
+      "source": "Arcana Unleashed",
+      "description": "The Circus Tent is a space for musical, acrobatic, comedic, or other performances intended to delight a crowd. The tent includes seating for audience members. Your hirelings are Performers whose alignment matches your own. Assign names, personalities, and circus acts to them as you see fit.\n\n**Trade: Circus Performance.** When you issue the Trade order to this facility, the facility's hirelings turn the Circus Tent into a performance venue for 7 days. At the end of the seventh day, your portion of the proceeds is equal to 2d6 × 10 GP."
+    },
+    {
+      "name": "Entertainment Salon",
+      "level": 5,
+      "prerequisite": "Membership in the Bejeweled Conclave",
+      "space": "Roomy",
+      "hirelings": "2",
+      "order": "Research",
+      "source": "Arcana Unleashed",
+      "description": "This fancy salon boasts elegant wall hangings, comfortable reclining couches, and a well-stocked bar.\n\n**Open Pockets.** Your eloquent hirelings convince others to pay a little more or to accept a little less. When you roll a die to determine how many Gold Pieces you pay or gain for a Bastion order or event, you can roll twice and take either result.\n\n**Research: Learn Secrets.** When you issue the Research order to this facility, you direct the facility's hirelings to entertain well-informed contacts and learn about a specific creature you name within 50 miles of your Bastion. After 7 days of work, the hirelings gain 1d4 facts about the named creature that aren't widely known and might be amusing, embarrassing, or useful. The hirelings also discover the creature's power relative to yours (such as whether the creature's CR is higher than, lower than, or the same as your level). At the DM's discretion, you might receive limited or incorrect information about an exceptionally private or supernaturally disguised creature."
+    },
+    {
+      "name": "Geothermal Vent",
+      "level": 5,
+      "prerequisite": "Membership in the Crucible Keepers",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Arcana Unleashed",
+      "description": "A geothermal vent draws heat from deep below the surface to provide energy and power simple machines.\n\n**Empower: Withstand Heat.** When you issue the Empower order to this facility, for the next 7 days, the facility's hireling teaches a series of meditative techniques that allow a character to mitigate the injuries they suffer from flames. Any character who trains here for at least 8 hours on each of those days gains the following benefit at the end of the training period:\n\n**Heat Tolerant.** When you take Fire damage, you can take a Reaction to reduce this damage by 1d4 plus your level. This benefit lasts for 7 days.\n\n**Hot Water.** Your basic facilities benefit from a constant source of adjustable heat. For example, a dining room has a warming table to keep food hot, a kitchen has multiple ovens with varying heat, and a bedroom has a basin that warms water for washing."
+    },
+    {
+      "name": "Heist Planning Chamber",
+      "level": 9,
+      "prerequisite": "Membership in the Ninth Quill",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Arcana Unleashed",
+      "description": "This room has a planning table, pieces of miniature terrain to represent walls or furniture, and tomes on magical security, architecture, and spy craft useful when planning a heist.\n\n**Research: Reconnaissance.** When you issue the Research order to this facility, your hireling sends spies to evaluate a building within 50 miles of your Bastion. This work takes 7 days. At the end of the seventh day, the hireling provides a model of the building on the planning table. Public areas of the building are depicted accurately, and private areas are depicted only generally. Any area concealed by magic or protected by powerful guardians, at the DM's discretion, might not be depicted accurately or at all. The spies avoid all creatures, so information about the building's inhabitants is sparse.\n\nThe model remains until you use the Research order on this facility again, but it might become inaccurate over time if the building changes.\n\n**Heist Preparations.** A character who prepares for a theft or infiltration using the model for at least 8 hours chooses one of the following roles. The role's benefit applies while the character is within 1 mile of the building depicted by the model and lasts for 7 days or until you prepare again:\n\n**Enforcer:** Advantage on Charisma (Intimidation) checks\n\n**Face:** Advantage on Charisma (Deception) checks\n\n**Lookout:** Advantage on Wisdom (Perception) checks\n\n**Medic:** Advantage on Wisdom (Medicine) checks\n\n**Sneak:** Advantage on Dexterity (Stealth) checks\n\n**Thief:** Advantage on Dexterity (Sleight of Hand) checks\n\n**Enlarging the Facility.** You can enlarge your Heist Planning Chamber to a Vast facility by spending 2,000 GP. If you do so, the range of Reconnaissance increases to 500 miles, and a character preparing for a heist can choose two roles, gaining the benefits of both."
+    },
+    {
+      "name": "Lighthouse",
+      "level": 9,
+      "prerequisite": "Membership in the Seers of Sea and Sky",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Harvest",
+      "source": "Arcana Unleashed",
+      "description": "This tall lighthouse has rotating lenses that make its light visible from a significant distance, even in poor weather. Your hireling operates and maintains the machinery and ignites or douses the light as you direct.\n\n**Vision Charm.** Time in your lighthouse inspires you to pierce the darkness. After spending a Long Rest in your Lighthouse, you gain the Charm of Darkvision (see the Dungeon Master's Guide).\n\n**Harvest: Illuminate Treasure.** When you issue the Harvest order to this facility, you instruct the facility's hireling to watch the surrounding area for lost or discarded valuables. The hireling watches for 7 days. At the end of that time, you can hire salvagers to retrieve treasures your hireling spotted. You must spend 100 GP to hire the salvagers, who return with treasure worth 1d4 × 100 GP."
+    },
+    {
+      "name": "Morgue",
+      "level": 5,
+      "prerequisite": "Membership in the Covenant of the Grave",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Research",
+      "source": "Arcana Unleashed",
+      "description": "A morgue is a location where corpses are stored and studied. You can store up to four Small or Medium corpses in the Morgue.\n\n**Corpse Storage.** As long as this facility's hireling is present, each corpse stored in the Morgue is affected by the Gentle Repose spell. If the facility lacks a hireling or a corpse is removed, the facility's corpses or the removed corpse loses this protection until returned to a Morgue with a hireling.\n\n**Research: Cadaver Insights.** When you issue the Research order to this facility, you instruct the facility's hireling to carefully inspect the corpses. This work takes 7 days. The next time you speak with the hireling, the hireling can share the cause of death of each corpse present and answer one question you have for each corpse as though the hireling had cast the Speak with Dead spell on it.\n\n**Enlarging the Facility.** You can enlarge your Morgue to a Roomy facility by spending 2,000 GP. If you do so, the Morgue can store up to twelve Small or Medium corpses and up to one Large corpse."
+    },
+    {
+      "name": "Planar Gateway",
+      "level": 17,
+      "prerequisite": "Membership in the Horizon Weavers; ability to use an Arcane Focus, a Holy Symbol, or a tool as a Spellcasting Focus",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Empower",
+      "source": "Arcana Unleashed",
+      "description": "The focus of this chamber is an inscribed stone archway filled with mist and strange lights. This archway can connect to other planes of existence.\n\n**Empower: Open Gate.** When you issue the Empower order to this facility, you instruct the facility's hireling to tune the archway to a place on another plane of existence. Tuning the archway takes 7 days, at the end of which time the gateway opens. If you provide a diamond worth 5,000+ GP as part of the tuning, the gate connects to a place you specify on another plane, as with the Gate spell (for transport only, not to draw a specific creature through) and destroys the diamond. If you don't provide a diamond or if a deity or another planar ruler blocks the intended gate from opening, determine the gate's destination randomly on the Random Planar Destination table. In either case, the gateway remains open for 1 minute.\n\n| 1d100 | Destination |\n|---|---|\n| 01-04 | Abyss |\n| 05-08 | Acheron |\n| 09-12 | Arborea |\n| 13-16 | Arcadia |\n| 17-20 | Astral Plane |\n| 21-24 | Beastlands |\n| 25-28 | Bytopia |\n| 29-32 | Carceri |\n| 33-36 | Elemental Plane of Air |\n| 37-40 | Elemental Plane of Earth |\n| 41-44 | Elemental Plane of Fire |\n| 45-48 | Elemental Plane of Water |\n| 49-52 | Elysium |\n| 53-56 | Ethereal Plane |\n| 57-60 | Feywild |\n| 61-64 | Gehenna |\n| 65-68 | Hades |\n| 69-72 | Limbo |\n| 73-76 | Mechanus |\n| 77-80 | Mount Celestia |\n| 81-84 | Nine Hells |\n| 85-88 | Outlands |\n| 89-92 | Pandemonium |\n| 93-96 | Shadowfell |\n| 97-00 | Ysgard |"
+    },
+    {
+      "name": "Soup Kitchen",
+      "level": 5,
+      "prerequisite": "Membership in the Sheltering Hands",
+      "space": "Roomy",
+      "hirelings": "1",
+      "order": "Recruit",
+      "source": "Arcana Unleashed",
+      "description": "This kitchen prepares large quantities of food and serves it to hungry people.\n\n**Recruit: Kitchen Operation.** When you issue the Recruit order to this facility, you instruct your hireling to operate the soup kitchen for 7 days. Ingredients cost you 50 GP. If you would lose a Bastion Defender or a hireling on the next roll on the Bastion Events table, someone who believes in your work steps into their place and takes over immediately. You don't count as losing that Bastion Defender or hireling.\n\n**Traveling Snacks.** After spending a Long Rest in your Bastion, you gain a magical Charm that lasts for 7 days or until you use it. The Charm allows you to cast Goodberry once without expending a spell slot."
+    },
+    {
+      "name": "Transmutation Vat",
+      "level": 5,
+      "prerequisite": "Membership in the Bringers of Cosmic Dawn",
+      "space": "Cramped",
+      "hirelings": "1",
+      "order": "Harvest",
+      "source": "Arcana Unleashed",
+      "description": "This laboratory features a vat or cauldron simmering with transformation potential.\n\n**Harvest: Fluid Transmutation.** When you issue the Harvest order to this facility, you instruct your hireling to pour a substance into the vat and transform it into something else. You must expend a Common or Uncommon potion, which is destroyed in the vat. At the end of 7 days, the hireling produces your choice of a flask of Alchemist's Fire, a vial of Antitoxin, a vial of Basic Poison, or a Common or Uncommon potion of your choice.\n\n**Enlarging the Facility.** You can enlarge your Transmutation Vat into a Roomy facility by spending 2,000 GP. When you issue the Harvest order to a Roomy Transmutation Vat, you can expend two Common or Uncommon potions. If you do, your hireling produces two substances of your choice instead of one; the options can be different."
+    }
+  ]
+}

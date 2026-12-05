@@ -97,6 +97,7 @@ ACTIONS: List[Action] = [
     Action("page.magic_items", "Magic Items", "Pages", ""),
     Action("page.monsters", "Monsters", "Pages", ""),
     Action("page.rules", "Rules", "Pages", ""),
+    Action("page.bastions", "Bastions", "Pages", ""),
     Action("page.session", "Session", "Pages", ""),
     Action("page.initiative", "Initiative", "Pages", ""),
     Action("page.dice_analyzer", "Dice Analyzer", "Pages", ""),

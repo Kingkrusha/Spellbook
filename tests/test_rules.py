@@ -220,7 +220,9 @@ def test_an_edited_page_is_reindexed(index):
 # --------------------------------------------------------------------------- the bundled data
 
 def test_bundled_pages_are_the_free_basic_rules(pages):
-    assert len(pages) == 67
+    # the Free Basic Rules, then the Bastions page (Dungeon Master's Guide) the Bastions page's View Rules opens
+    assert [p.name for p in pages[67:]] == ["Bastions"]
+    pages = pages[:67]
     names = [p.name for p in pages]
     assert len({n.lower() for n in names}) == 67
     for must in ("Combat", "D20 Tests", "Conditions", "Hazards", "Areas of Effect", "Rules Definitions",
@@ -309,7 +311,8 @@ def manager():
 
 
 def test_the_database_has_the_bundled_pages(manager):
-    assert len(manager.pages) == 67
+    assert len(manager.pages) == 68
+    assert manager.pages[-1].name == "Bastions"
     assert [p.name for p in manager.pages[:3]] == ["Rhythm of Play", "The Six Abilities", "D20 Tests"]
     assert all(p.is_official and not p.is_custom for p in manager.pages)
     assert manager.get_page("conditions").name == "Conditions"

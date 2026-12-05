@@ -42,6 +42,7 @@ USER_PACK = ""                       # pictures the user added one at a time
 KINDS: Dict[str, str] = {
     "spells": "Spells", "monsters": "Monsters", "magic_items": "Magic Items", "equipment": "Equipment",
     "feats": "Feats", "lineages": "Species", "backgrounds": "Backgrounds", "classes": "Classes",
+    "bastions": "Bastions",
 }
 KIND_ALIASES: Dict[str, str] = {}
 for _key, _label in KINDS.items():

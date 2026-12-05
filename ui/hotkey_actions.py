@@ -20,7 +20,7 @@ from typography import ui_font
 _RICH_EDITORS: "weakref.WeakValueDictionary[str, object]" = weakref.WeakValueDictionary()
 
 COLLECTION_PAGES = ("spells", "feats", "lineages", "backgrounds", "classes",
-                    "equipment", "magic_items", "monsters", "rules")
+                    "equipment", "magic_items", "monsters", "rules", "bastions")
 TOOL_PAGES = ("session", "initiative", "dice_analyzer", "matchup", "random_tables", "calendar", "pdf_library", "music", "tabletop")
 LEGACY_CYCLE = [
     ("show_all", "Show All Content"),

@@ -18,6 +18,7 @@ Look things up, search them, and add your own.
 - **Equipment and magic items**: Filter by type, price, tags and materials
 - **Monsters**: The 2024 Monster Manual with full stat blocks, filters for type, size, CR, defenses and more
 - **Rules**: The Free Basic Rules (2024) as searchable pages. The search reads the text of the rules, not just the titles, and puts the best match first (try searching *Stunned*)
+- **Bastions**: Every Bastion special facility (Dungeon Master's Guide plus Heroes of Faerûn, Forge of the Artificer, The Horrors Within and Arcana Unleashed), filtered by level, space, hirelings and order, with a View Rules button for the Bastion rules; add or duplicate your own facilities in the Homebrew Studio and link them with [[bastion:Name]]
 - **2014 (Legacy) content** is included too and can be shown, hidden or limited to what 2024 didn't update (Settings)
 - **Search everywhere**: Every collection has a search box with a **Titles only** option. The global search on the Collections page covers all of them at once and reads their text as well as their names (name matches come first, and words can be in any order, so *ball fire* finds Fireball), and descriptions link to each other (click a spell name inside a feat to open it)
 - **Select several at once**: Press **Select** above a list to tick many entries, then add them all to a character, or change their tags, classes (spells) or source in one go

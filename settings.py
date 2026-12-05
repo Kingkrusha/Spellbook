@@ -93,6 +93,8 @@ class AppSettings:
     # Rules pages and their sections are common words ("Action", "Attack"), so they are only
     # offered as suggestions when asked for; [[rule:...]] links already made always work.
     link_suggest_rules: bool = False
+    # Facility names are everyday words too ("Library", "Garden"), so the same goes for them.
+    link_suggest_bastions: bool = False
     # When linking a suggested word, replace it with the object's exact name
     # (e.g. "fire" -> "Fire Bolt") instead of keeping what was typed.
     link_autocomplete_names: bool = True
@@ -176,7 +178,7 @@ class AppSettings:
             'preload_equipment', 'preload_magic_items', 'preload_rules', 'preload_character_sheets',
             'link_suggest_spells', 'link_suggest_feats', 'link_suggest_lineages',
             'link_suggest_backgrounds', 'link_suggest_classes', 'link_suggest_equipment',
-            'link_suggest_magic_items', 'link_suggest_monsters', 'link_suggest_rules',
+            'link_suggest_magic_items', 'link_suggest_monsters', 'link_suggest_rules', 'link_suggest_bastions',
             'link_autocomplete_names',
             'show_spell_only_summons',
             'lan_player_name', 'lan_port', 'lan_require_approval', 'lan_discovery', 'lan_client_id',

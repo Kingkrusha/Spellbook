@@ -70,13 +70,15 @@ BUILTIN_TYPES: "OrderedDict[str, Tuple[str, str, str, Tuple[str, ...]]]" = Order
                   ("Name", "Size", "Type", "Alignment", "Armor Class", "Hit Points", "Speed", "Ability Scores",
                    "Challenge", "Traits", "Actions", "Description", "Source"))),
     ("rules", ("Rules", "📚", "rules", ("Name", "Category", "Description", "Tags", "Source"))),
+    ("bastions", ("Bastions", "🏰", "bastions",
+                  ("Name", "Level", "Prerequisite", "Space", "Hirelings", "Order", "Description", "Source"))),
 ])
 
 # the entry classes the PDF export and the pages hand over -> their collection
 BUILTIN_CLASS_KEYS = {
     "Spell": "spells", "Feat": "feats", "Lineage": "lineages", "MagicItem": "magic_items",
     "CharacterClassDefinition": "classes", "Background": "backgrounds", "Equipment": "equipment",
-    "Monster": "monsters", "RulePage": "rules",
+    "Monster": "monsters", "RulePage": "rules", "Bastion": "bastions",
 }
 
 MAX_NAME = 80
