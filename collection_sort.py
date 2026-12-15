@@ -80,7 +80,7 @@ def find(fields: Sequence[SortField], label: str) -> Optional[SortField]:
 # ---------------------------------------------------------------- the remembered choice
 
 # The order a page starts in before anything is chosen (otherwise by name). Spells were always listed by level.
-DEFAULTS = {"spells": "Level"}
+DEFAULTS = {"spells": "Level", "bastions": "Level"}
 
 
 def default_for(collection: str) -> str:
@@ -264,6 +264,18 @@ def monster_sorts() -> List[SortField]:
     ]
 
 
+def bastion_sorts() -> List[SortField]:
+    from bastion import space_rank
+    return [
+        SortField(NAME, _name),
+        SortField("Level", lambda b: b.level),
+        SortField("Space", lambda b: space_rank(b.space)),
+        SortField("Hirelings", lambda b: b.hireling_number),
+        SortField("Order", lambda b: b.order),
+        SortField(SOURCE, _source),
+    ]
+
+
 BUILTIN_SORTS = {
     "spells": spell_sorts,
     "feats": feat_sorts,
@@ -272,6 +284,7 @@ BUILTIN_SORTS = {
     "magic_items": magic_item_sorts,
     "equipment": equipment_sorts,
     "monsters": monster_sorts,
+    "bastions": bastion_sorts,
 }
 
 

@@ -42,18 +42,20 @@ FAMILIES: Dict[str, str] = {
     "equipment": "Equipment",
     "monsters": "Monster abilities",
     "rules": "Rules",
+    "bastions": "Bastion facilities",
 }
 
 # the editor kinds (content_io keys) -> the family of the entries they produce
 KIND_FAMILY = {
     "spells": "spells", "feats": "feats", "classes": "class_features", "subclasses": "class_features",
     "lineages": "lineages", "backgrounds": "backgrounds", "magic_items": "magic_items",
-    "equipment": "equipment", "monsters": "monsters", "rules": "rules",
+    "equipment": "equipment", "monsters": "monsters", "rules": "rules", "bastions": "bastions",
 }
 
 # family -> the object-link category used to open the whole owning object
 FAMILY_LINK = {"spells": "spell", "feats": "feat", "lineages": "lineage", "backgrounds": "background",
-               "magic_items": "magic_item", "equipment": "equipment", "monsters": "monster", "rules": "rule"}
+               "magic_items": "magic_item", "equipment": "equipment", "monsters": "monster", "rules": "rule",
+               "bastions": "bastion"}
 
 
 # --------------------------------------------------------------------------- text
@@ -87,7 +89,7 @@ def plain(text: str) -> str:
         head, sep, rest = body.partition(":")
         if sep and head.strip().lower().replace(" ", "_") in (
                 "spell", "feat", "lineage", "background", "class", "subclass", "equipment", "magic_item",
-                "monster", "rule"):
+                "monster", "rule", "bastion"):
             rest = rest.strip()
             return rest.rsplit("#", 1)[-1] if head.strip().lower() == "rule" else rest
         return body.strip()
@@ -570,6 +572,17 @@ def _rule_entries() -> Iterable[dict]:
                        detail=f"Rules · {page.name}" if sec.title else f"Rules · {page.category or page.name}")
 
 
+def _bastion_entries() -> Iterable[dict]:
+    from bastion import get_bastion_manager, sections
+    for b in get_bastion_manager().items:
+        base = dict(family="bastions", owner=b.name, category="bastion", custom=b.is_custom,
+                    official=bool(b.is_official) and not b.is_custom, source=b.source or "")
+        for title, text in sections(b.name, b.description):
+            detail = (f"Bastion facility · Level {b.level} · {b.order}" if title == b.name
+                      else f"Bastion facility · {b.name}")
+            yield dict(base, title=title, text=text, detail=detail)
+
+
 class HomebrewIndex:
     """Every comparable entry of every collection, searchable by similarity."""
 
@@ -599,6 +612,7 @@ class HomebrewIndex:
             from equipment import get_equipment_manager
             from monster import get_monster_manager
             from rules import get_rules_manager
+            from bastion import get_bastion_manager
 
             def fp(items, text=lambda i: getattr(i, "description", "")):
                 custom = [i for i in items if getattr(i, "is_custom", False)]
@@ -618,6 +632,7 @@ class HomebrewIndex:
                           lambda m: sum(len(f.description) for g in (m.traits, m.actions, m.bonus_actions, m.reactions,
                                                                      m.legendary_actions) for f in g)))
             sig.append(fp(get_rules_manager().pages))
+            sig.append(fp(get_bastion_manager().items))
         except Exception:
             pass
         if spell_manager is not None:
@@ -636,7 +651,8 @@ class HomebrewIndex:
             ("spells", lambda: _spell_entries(spell_manager)), ("feats", _feat_entries),
             ("class features", _class_entries), ("lineages", _lineage_entries),
             ("backgrounds", _background_entries), ("magic items", _magic_item_entries),
-            ("equipment", _equipment_entries), ("monsters", _monster_entries), ("rules", _rule_entries)]
+            ("equipment", _equipment_entries), ("monsters", _monster_entries), ("rules", _rule_entries),
+            ("bastion facilities", _bastion_entries)]
         entries: List[Entry] = []
         for name, collect in collectors:
             if progress:

@@ -32,6 +32,7 @@ LINK_CATEGORIES: Dict[str, str] = {
     "magic_item": "Magic Items",
     "monster": "Monsters",
     "rule": "Rules",
+    "bastion": "Bastion Facilities",
 }
 
 # The AppSettings boolean that gates *suggesting* a category. Subclasses ride
@@ -47,6 +48,7 @@ _SETTING_ATTR: Dict[str, str] = {
     "magic_item": "link_suggest_magic_items",
     "monster": "link_suggest_monsters",
     "rule": "link_suggest_rules",
+    "bastion": "link_suggest_bastions",
 }
 
 
@@ -169,6 +171,12 @@ def _rule_targets() -> List[LinkTarget]:
     return targets
 
 
+def _bastion_targets() -> List[LinkTarget]:
+    from bastion import get_bastion_manager
+    return [LinkTarget("bastion", b.name, f"Level {b.level} {b.order} facility", (lambda obj=b: obj))
+            for b in get_bastion_manager().items]
+
+
 # Keyed by the Settings toggle's category (not every LINK_CATEGORIES key has
 # its own collector - "subclass" rides along inside "class").
 _COLLECTORS: Dict[str, Callable[[], List[LinkTarget]]] = {
@@ -181,6 +189,7 @@ _COLLECTORS: Dict[str, Callable[[], List[LinkTarget]]] = {
     "magic_item": _magic_item_targets,
     "monster": _monster_targets,
     "rule": _rule_targets,
+    "bastion": _bastion_targets,
 }
 
 

@@ -1,7 +1,7 @@
 """
 Declarative table definitions and the generic CRUD behind the content collections.
 
-Lineages, feats, equipment, magic items, backgrounds and rules pages are all "a table with a unique
+Lineages, feats, equipment, magic items, backgrounds, rules pages and bastion facilities are all "a table with a unique
 name plus some columns", and each used to have its own hand-written ``get_all`` / ``get_by_name`` /
 ``insert`` / ``update`` / ``delete`` / row-to-dict. Here each is described once as a
 :class:`Collection` (its columns, how each is written and read back) and :class:`CollectionStoreMixin`
@@ -250,6 +250,19 @@ RULES = Collection('rules', (
     flag('is_official', True),
     flag('is_custom'),
 ), order_by="(sort_order = 0), sort_order, name COLLATE NOCASE")
+
+BASTIONS = Collection('bastions', (
+    NAME,
+    Column('level', 'level', lambda d: int(d.get('level', 5) or 5), lambda r: r['level'] or 5),
+    text('prerequisite', 'None'),
+    text('space', 'Roomy'),
+    Column('hirelings', 'hirelings', lambda d: str(d.get('hirelings', '1') or '1'), lambda r: r['hirelings'] or '1'),
+    text('order', 'Craft', column='bastion_order'),
+    text('source'),
+    text('description'),
+    flag('is_official', True),
+    flag('is_custom'),
+), order_by="name COLLATE NOCASE")
 
 RANDOM_TABLES = Collection('random_tables', (
     NAME,

@@ -3,7 +3,7 @@ Full-text search index for every collection.
 
 One SQLite FTS5 table (``search_index``) holds the name and readable text of
 every spell, lineage, feat, background, class, subclass, piece of equipment,
-magic item, monster, rules page and random table. It uses the trigram tokenizer, so a search still
+magic item, monster, rules page, random table and Bastion facility. It uses the trigram tokenizer, so a search still
 matches any part of a word ("ball" finds "Fireball"), the same as the old
 ``LIKE '%...%'`` scans did, but each word is looked up in the index instead
 of reading every row, parsing its JSON and stripping its links.
@@ -28,7 +28,7 @@ from typing import Dict, List, Optional, Sequence
 
 # Bump when the indexed text or the table layout changes: the index is then
 # rebuilt the next time the app starts.
-INDEX_VERSION = 3
+INDEX_VERSION = 4
 
 TABLE = "search_index"
 META_TABLE = "search_index_meta"
@@ -46,6 +46,7 @@ SOURCES: Dict[str, tuple] = {
     "Magic Items": ("magic_items", ("type", "rarity", "description", "properties_json"), None),
     "Rules": ("rules", ("category", "description"), None),
     "Random Tables": ("random_tables", ("category", "description", "entries_json"), None),
+    "Bastions": ("bastions", ("prerequisite", "space", "bastion_order", "description"), None),
     # Entries of the collections people make themselves (custom_collections.py); the results are labelled with
     # their collection's name by SpellDatabase.global_search.
     "Custom": ("custom_entries", ("description", "tags_json", "values_json"), None),

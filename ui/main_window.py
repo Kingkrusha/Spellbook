@@ -22,7 +22,7 @@ from ui.lazy_view import LazyView
 
 # Collections a tab can be showing (also what a restored tab may reopen on)
 COLLECTION_KEYS = ("spells", "classes", "feats", "lineages", "backgrounds",
-                   "equipment", "magic_items", "monsters", "rules")
+                   "equipment", "magic_items", "monsters", "rules", "bastions")
 
 # Pause between startup preload steps, so the window stays responsive
 PRELOAD_STEP_GAP_MS = 350
@@ -1585,6 +1585,8 @@ class MainWindow(ctk.CTkFrame):
             from ui.monster_view import MonsterView as view_class
         elif key == "rules":
             from ui.rules_view import RulesView as view_class
+        elif key == "bastions":
+            from ui.bastions_view import BastionsView as view_class
         else:
             raise KeyError(key)
         return view_class
@@ -1594,7 +1596,7 @@ class MainWindow(ctk.CTkFrame):
         "spells": "select_spell", "classes": "select_class", "feats": "select_feat",
         "lineages": "select_lineage", "backgrounds": "select_background",
         "equipment": "select_item", "magic_items": "select_item", "monsters": "select_monster",
-        "rules": "select_rule",
+        "rules": "select_rule", "bastions": "select_item",
     }
     # How long each page needs to finish rendering before an item can be selected in it
     SUB_VIEW_SELECT_DELAY_MS = {"spells": 100, "classes": 300}
@@ -1798,7 +1800,8 @@ class MainWindow(ctk.CTkFrame):
             'equipment': 'Equipment',
             'magic_items': 'Magic Items',
             'monsters': 'Monsters',
-            'rules': 'Rules'
+            'rules': 'Rules',
+            'bastions': 'Bastions',
         }
 
         if item_name and collection_key == 'classes':

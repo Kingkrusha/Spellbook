@@ -62,7 +62,7 @@ def test_every_editor_works_as_a_panel(kind, host, tk_root, sm):
     panel.on_finish = shown.append
     lenient = panel.build_result(strict=False)             # a blank form is still readable
     assert type(lenient).__name__ in ("Spell", "Feat", "Lineage", "Background", "Equipment", "MagicItem", "Monster",
-                                      "RulePage", "CharacterClassDefinition", "SubclassDefinition")
+                                      "RulePage", "Bastion", "CharacterClassDefinition", "SubclassDefinition")
     with pytest.raises(ValueError):
         panel.build_result(strict=True)                    # but cannot be saved blank
     panel._finish()                                        # Cancel / Close reports to the host, not to a window

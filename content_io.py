@@ -65,6 +65,7 @@ KINDS: "OrderedDict[str, str]" = OrderedDict([
     ("magic_items", "Magic Items"),
     ("monsters", "Monsters"),
     ("rules", "Rules"),
+    ("bastions", "Bastion Facilities"),
     ("custom_entries", "Entries of custom collections"),
     ("field_values", "Added field values"),
 ])
@@ -74,7 +75,7 @@ CUSTOM_KINDS = ("collection_types", "custom_entries", "field_values")
 
 # Order shown to users (dialogs, summaries).
 DISPLAY_ORDER = ["spells", "feats", "classes", "subclasses", "lineages",
-                 "backgrounds", "equipment", "magic_items", "monsters", "rules",
+                 "backgrounds", "equipment", "magic_items", "monsters", "rules", "bastions",
                  "collection_types", "custom_entries", "field_values"]
 
 # sweep category used for each kind (object_link_sweep / object_links). Rules pages are not
@@ -96,6 +97,7 @@ _SINGULAR = {
     "spells": "Spell", "feats": "Feat", "lineages": "Lineage", "backgrounds": "Background",
     "classes": "Class", "subclasses": "Subclass", "equipment": "Equipment item",
     "magic_items": "Magic item", "monsters": "Monster", "rules": "Rules page",
+    "bastions": "Bastion facility",
     "collection_types": "Collection", "custom_entries": "Entry", "field_values": "Field values of",
 }
 
@@ -205,6 +207,9 @@ def _mgr(kind: str):
     if kind == "rules":
         from rules import get_rules_manager
         return get_rules_manager()
+    if kind == "bastions":
+        from bastion import get_bastion_manager
+        return get_bastion_manager()
     if kind in CUSTOM_KINDS:
         from custom_collections import get_collection_manager
         return get_collection_manager()
@@ -244,7 +249,7 @@ def unofficial_objects(kind: str, spell_manager=None) -> list:
         if kind == "custom_entries":
             return m.all_entries()
         return cc.exportable_values()
-    return m.get_unofficial_items()          # equipment, magic_items
+    return m.get_unofficial_items()          # equipment, magic_items, bastions
 
 
 def unofficial_sources(kind: Optional[str] = None, spell_manager=None) -> List[str]:
@@ -596,6 +601,7 @@ _SIMPLE = {
     "magic_items": ("magic_item", "MagicItem", "get_item", "add_item"),
     "monsters": ("monster", "Monster", "get_monster", "add_monster"),
     "rules": ("rules", "RulePage", "get_rule", "add_rule"),
+    "bastions": ("bastion", "Bastion", "get_item", "add_item"),
 }
 
 

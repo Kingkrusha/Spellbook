@@ -11,7 +11,7 @@ from contextlib import contextmanager
 
 from paths import resource_path, user_data_path
 from db_collections import (CollectionStoreMixin, LINEAGES, FEATS, EQUIPMENT, MAGIC_ITEMS,
-                            BACKGROUNDS, RULES, RANDOM_TABLES, CLASSES, SUBCLASSES)
+                            BACKGROUNDS, RULES, RANDOM_TABLES, CLASSES, SUBCLASSES, BASTIONS)
 import search_index
 
 
@@ -50,7 +50,7 @@ class SpellDatabase(CollectionStoreMixin):
     """SQLite database handler for spell storage."""
     
     DEFAULT_DB_PATH = "spellbook.db"
-    SCHEMA_VERSION = 33  # subraces belong to their lineage
+    SCHEMA_VERSION = 34  # Bastion special facilities + the Bastions rules page
     
     # Protected tags that users cannot add/remove (case-insensitive)
     PROTECTED_TAGS = {"Official", "Unofficial"}
@@ -543,6 +543,14 @@ class SpellDatabase(CollectionStoreMixin):
                 cursor.execute("UPDATE schema_version SET version = 33")
                 current_version = 33
 
+        # Migration to version 34: the Bastion special facilities (bastions.json; the table is made by
+        # _create_content_tables) and the "Bastions" rules page the Bastions page's View Rules button opens.
+        # Both are added by name and only if missing, like the rules pages, so nothing of the user's changes.
+        if current_version < 34:
+            if self._seed_bastions(cursor) and self._seed_official_rules(cursor):
+                cursor.execute("UPDATE schema_version SET version = 34")
+                current_version = 34
+
     def _assign_subrace_parents(self, cursor) -> bool:
         """Version 33: give the stand-alone subrace rows their parent lineage. Returns True on success."""
         try:
@@ -688,6 +696,26 @@ class SpellDatabase(CollectionStoreMixin):
         """)
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_rules_name ON rules(name)")
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_rules_category ON rules(category)")
+
+        # Bastion special facilities (bastion.py; ``hirelings`` is text: "1", "2+")
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS bastions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                level INTEGER NOT NULL DEFAULT 5,
+                prerequisite TEXT DEFAULT 'None',
+                space TEXT DEFAULT 'Roomy',
+                hirelings TEXT DEFAULT '1',
+                bastion_order TEXT DEFAULT 'Craft',
+                source TEXT DEFAULT '',
+                description TEXT DEFAULT '',
+                is_official INTEGER NOT NULL DEFAULT 1,
+                is_custom INTEGER NOT NULL DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_bastions_name ON bastions(name)")
 
         # Random tables (d100 tables and the like; entries_json is a list of {low, high, text})
         cursor.execute("""
@@ -1322,6 +1350,9 @@ class SpellDatabase(CollectionStoreMixin):
         # Bundled random tables (shared with the v32 backfill migration)
         self._seed_random_tables(cursor)
 
+        # Bundled Bastion special facilities (shared with the v34 backfill migration)
+        self._seed_bastions(cursor)
+
         # Migrate backgrounds (shared with the v23 backfill migration)
         self._seed_backgrounds(cursor)
 
@@ -1509,6 +1540,12 @@ class SpellDatabase(CollectionStoreMixin):
         except Exception as e:
             print(f"Error seeding random tables (will retry next launch): {e}")
             return False
+
+    def _seed_bastions(self, cursor) -> bool:
+        """INSERT OR IGNORE the bundled bastions.json special facilities (see _seed_collection)."""
+        return self._seed_collection(cursor, BASTIONS, 'bastions.json', 'bastions',
+                                     success="Seeded {n} Bastion facilities",
+                                     failure="Error seeding Bastion facilities (will retry next launch): {e}")
 
     def _seed_official_rules(self, cursor) -> bool:
         """Insert the bundled rules.json pages whose name is not in the table.
@@ -2393,6 +2430,24 @@ class SpellDatabase(CollectionStoreMixin):
     def delete_rule(self, rule_id: int) -> bool:
         """Delete a rules page by ID."""
         return self._coll_delete(RULES, rule_id)
+
+    # ==================== BASTION METHODS ====================
+
+    def get_all_bastions(self) -> List[dict]:
+        """All Bastion special facilities, by name."""
+        return self._coll_get_all(BASTIONS)
+
+    def get_bastion_by_name(self, name: str) -> Optional[dict]:
+        return self._coll_get_by_name(BASTIONS, name)
+
+    def insert_bastion(self, data: dict) -> int:
+        return self._coll_insert(BASTIONS, data)
+
+    def update_bastion(self, row_id: int, data: dict) -> bool:
+        return self._coll_update(BASTIONS, row_id, data)
+
+    def delete_bastion(self, row_id: int) -> bool:
+        return self._coll_delete(BASTIONS, row_id)
 
     # ==================== RANDOM TABLE METHODS ====================
 

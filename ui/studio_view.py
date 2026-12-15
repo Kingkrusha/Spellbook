@@ -36,7 +36,7 @@ from ui.studio_panels import ReferencePanel
 from ui.studio_text import StudioText
 
 KIND_ORDER = ["spells", "feats", "classes", "subclasses", "lineages", "backgrounds", "equipment", "magic_items",
-              "monsters", "rules"]
+              "monsters", "rules", "bastions"]
 TICK_MS = 1200                 # how often the editor is read for changes
 SAVE_DELAY_MS = 700
 ANALYSIS_DELAY_MS = 450
@@ -73,6 +73,9 @@ def make_editor(kind: str, parent, draft: SS.Draft, obj, spell_manager):
     if kind == "rules":
         from ui.rules_view import RuleEditorPanel
         return RuleEditorPanel(parent, "Rules page", page=obj)
+    if kind == "bastions":
+        from ui.bastions_view import BastionEditorPanel
+        return BastionEditorPanel(parent, "Bastion facility", item=obj)
     if kind == "classes":
         from ui.class_editor import ClassEditorPanel
         return ClassEditorPanel(parent, class_def=obj)
@@ -175,7 +178,8 @@ class _ExistingDialog(ctk.CTkToplevel):
 
     _CATEGORY = {"Spells": "spell", "Feats": "feat", "Classes": "class", "Subclasses": "subclass",
                  "Lineages": "lineage", "Backgrounds": "background", "Equipment": "equipment",
-                 "Magic items": "magic_item", "Monsters": "monster", "Rules pages": "rule"}
+                 "Magic items": "magic_item", "Monsters": "monster", "Rules pages": "rule",
+                 "Bastion facilities": "bastion"}
 
     def _search(self):
         query = self.entry.get().strip()
@@ -450,7 +454,7 @@ class StudioView(ctk.CTkFrame):
             return
         kind = {"spell": "spells", "feat": "feats", "lineage": "lineages", "background": "backgrounds",
                 "magic_item": "magic_items", "equipment": "equipment", "monster": "monsters", "rule": "rules",
-                "class": "classes", "subclass": "subclasses"}.get(hit.category)
+                "bastion": "bastions", "class": "classes", "subclass": "subclasses"}.get(hit.category)
         if hit.category == "rule":
             obj = getattr(obj, "page", obj)
         if kind is None:

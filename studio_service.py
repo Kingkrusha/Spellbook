@@ -21,7 +21,8 @@ from studio_store import StudioStore, object_to_record
 # link category -> the index family it belongs to
 CATEGORY_FAMILY = {"spell": "spells", "feat": "feats", "class": "class_features", "subclass": "class_features",
                    "lineage": "lineages", "background": "backgrounds", "magic_item": "magic_items",
-                   "equipment": "equipment", "monster": "monsters", "rule": "rules"}
+                   "equipment": "equipment", "monster": "monsters", "rule": "rules",
+                   "bastion": "bastions"}
 
 
 @dataclass
@@ -115,6 +116,9 @@ def units_for(kind: str, obj) -> List[Unit]:
                 units.append(Unit(f.name, HI.strip_attack_formula(f.description)))
     elif kind == "rules":
         units.append(Unit(name, obj.description))
+    elif kind == "bastions":
+        from bastion import sections
+        units.extend(Unit(title, text) for title, text in sections(name, obj.description))
     return [u for u in units if len(HI.plain(u.text)) >= 12]
 
 

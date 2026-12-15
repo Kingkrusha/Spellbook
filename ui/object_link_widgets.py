@@ -56,6 +56,14 @@ def set_rule_opener(opener: Optional[Callable[[str], None]]):
     _rule_opener = opener
 
 
+def open_rule(name: str) -> bool:
+    """Open a rules page (``Page`` or ``Page#Section``) the way "Open in Rules" does. False if nothing can."""
+    if _rule_opener is None:
+        return False
+    _rule_opener(name)
+    return True
+
+
 def open_link_popup(parent, category: str, name: str):
     """Open the right popup for an existing (category, name) link, or warn if
     the target can no longer be found (renamed/deleted since the link was made)."""
@@ -140,6 +148,7 @@ class LinkDetailView(ctk.CTkFrame):
             "class": self._render_class,
             "subclass": self._render_subclass,
             "monster": self._render_monster,
+            "bastion": self._render_bastion,
         }.get(self.target.category)
         if renderer:
             renderer(scroll)
@@ -296,6 +305,15 @@ class LinkDetailView(ctk.CTkFrame):
             self._named_entries(parent, [(p.get("name", ""), p.get("description", "")) for p in properties])
 
         self._render_description(parent, item.description)
+
+    def _render_bastion(self, parent):
+        from bastion import NO_PREREQUISITE
+        b = self.obj
+        self._stat_line(parent, [f"Level {b.level}", f"{b.space} space", f"Hirelings: {b.hirelings}",
+                                 f"Order: {b.order}"])
+        if b.prerequisite and b.prerequisite != NO_PREREQUISITE:
+            self._stat_line(parent, [f"Prerequisite: {b.prerequisite}"])
+        self._render_description(parent, b.description)
 
     def _render_monster(self, parent):
         from ui.monster_stat_block import MonsterStatBlock

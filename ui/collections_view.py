@@ -287,6 +287,7 @@ class CollectionsView(ctk.CTkFrame):
         ("🛡️ Equipment", "equipment", "Mundane items and gear"),
         ("👹 Monsters", "monsters", "Creature stat blocks"),
         ("📚 Rules", "rules", "Game rules and references, searchable by their text"),
+        ("🏰 Bastions", "bastions", "Special facilities for a character's Bastion"),
     ]
 
     def destroy(self):
@@ -466,6 +467,7 @@ class CollectionsView(ctk.CTkFrame):
             'Monsters': 'monsters',
             'Rules': 'rules',
             'Random Tables': 'random_tables',
+            'Bastions': 'bastions',
         }
         
         nav_key = section_map.get(section)
@@ -523,6 +525,8 @@ class CollectionsView(ctk.CTkFrame):
         get_monster_manager().load()
         from rules import get_rules_manager
         get_rules_manager().load()
+        from bastion import get_bastion_manager
+        get_bastion_manager().load()
 
         # Reload spell manager if available
         if self.spell_manager:
